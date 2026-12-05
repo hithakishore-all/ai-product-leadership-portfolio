@@ -3,6 +3,7 @@
 // options, which are analyst inferences ranked by engine.rank_ai_opportunities (server) / rankAiOpportunities.
 import { api } from "./api.js";
 import { Tag } from "./ui.jsx";
+import { offline } from "./offline.js";
 const { useState, useEffect } = React;
 
 const QUAD = { quick_win: "Quick win", big_bet: "Big bet", fill_in: "Fill-in", later: "Later" };
@@ -45,11 +46,11 @@ function Matrix({ opps, sel, onPick }) {
   );
 }
 
-export function AiLandscape({ slug, name }) {
+export function AiLandscape({ slug, name, live: online = true }) {
   const [d, setD] = useState(null);
   const [err, setErr] = useState(null);
   const [sel, setSel] = useState(null);
-  useEffect(() => { api.aiLandscape(slug).then(setD).catch((x) => setErr(x.message)); }, [slug]);
+  useEffect(() => { (online ? api.aiLandscape(slug) : Promise.resolve().then(() => offline.aiLandscape(slug))).then(setD).catch((x) => setErr(x.message)); }, [slug, online]);
   if (err) return <div className="callout warn small">Could not load the AI landscape: {err}</div>;
   if (!d) return <p className="small muted">Loading AI landscape…</p>;
   if (!d.in_use.length && !d.opportunities.length) return <div className="callout info small">No AI landscape researched for {name} yet. Add an <code>ai_landscape</code> section to its pack (see packs/README.md).</div>;

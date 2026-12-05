@@ -123,7 +123,7 @@ test("primer: comps, transactions, funding", () => {
   assert.equal(t["t-autire"].multiple, null);
   const f = E.primerFunding(AU.primer.competitors, AU.primer.funding_window_start, 2017);
   assert.equal(f.disclosed_usd_m, 175); assert.deepEqual(f.undisclosed_rounds.map((r) => r.name), ["AuditMiner"]);
-  assert.deepEqual(f.founded_years, [2017, 2017, 2019, 2020]); assert.equal(f.founded_since_2017, 4);
+  assert.deepEqual(f.founded_years, [2017, 2017, 2019, 2020]); assert.equal(f.founded_in_window, 0); assert.equal(f.direct_competitors, 3);
 });
 
 test("primer: weighted reviews, missing stays missing; AI readiness", () => {

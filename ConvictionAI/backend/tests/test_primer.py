@@ -47,7 +47,8 @@ def test_funding_and_founded():
     f = engine.primer_funding(AU["primer"]["competitors"], AU["primer"]["funding_window_start"], 2017)
     assert f["disclosed_usd_m"] == 175
     assert [r["name"] for r in f["undisclosed_rounds"]] == ["AuditMiner"]
-    assert f["founded_years"] == [2017, 2017, 2019, 2020] and f["founded_since_2017"] == 4
+    assert f["founded_years"] == [2017, 2017, 2019, 2020] and f["founded_in_window"] == 0   # none founded since 2023
+    assert (f["direct_competitors"], f["competitors"]) == (3, 7)
 
 
 def test_reviews_weighted_and_missing_stays_missing():

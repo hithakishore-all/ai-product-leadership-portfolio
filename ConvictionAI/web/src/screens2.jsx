@@ -4,6 +4,7 @@ import { claimsFor, helioMetrics, coverage } from "./model.js";
 import { api } from "./api.js";
 import { Tag, Num, Field, Bar, fmtM, pct, mult } from "./ui.jsx";
 import { AiLandscape } from "./ailandscape.jsx";
+import { offline } from "./offline.js";
 const { useState, useEffect } = React;
 
 export const SAMPLE_CSV = "customer,opening_arr,ending_arr\n" + COHORT_ROWS.map((r) => `${r.customer},${r.opening},${r.ending}`).join("\n");
@@ -26,7 +27,7 @@ export function parseCohortCsv(text) {
 export function Company(props) {
   if (props.st.mode === "pe") return <CrestlineProfile go={props.go} st={props.st} />;
   const live = props.conn && props.conn.mode === "api";
-  if (live && props.st.company && props.st.company !== "helioops") return <ResearchedCompany {...props} key={props.st.company} />;
+  if (props.st.mode !== "pe" && props.st.company && props.st.company !== "helioops") return <ResearchedCompany {...props} key={props.st.company} />;
   return <HelioCompany {...props} />;
 }
 
@@ -35,9 +36,9 @@ function CompanyPicker({ st, set, conn, toast }) {
   const [list, setList] = useState(null);
   const [researching, setResearching] = useState(false);
   const live = conn && conn.mode === "api";
-  const load = () => api.companies().then(setList).catch(() => setList([]));
-  useEffect(() => { if (live) load(); }, [live]);
-  if (!live || !list) return null;
+  const load = () => (live ? api.companies() : Promise.resolve(offline.companies())).then(setList).catch(() => setList(offline.companies()));
+  useEffect(() => { load(); }, [live]);
+  if (st.mode === "pe" || !list) return null;
   const onPack = (e) => {
     const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
     api.importPack(f).then((r) => { toast(`Imported ${r.account}: ${r.claims} claims from ${r.sources} sources`); load(); set({ company: r.account }); })
@@ -48,9 +49,9 @@ function CompanyPicker({ st, set, conn, toast }) {
       <select className="select" aria-label="Company" value={st.company || "helioops"} onChange={(e) => set({ company: e.target.value })}>
         {list.map((c) => <option key={c.slug} value={c.slug}>{c.name}{c.is_synthetic ? " · synthetic" : " · researched"}</option>)}
       </select>
-      <label className="btn" htmlFor="pack-in">Import pack</label>
+      {live && <><label className="btn" htmlFor="pack-in">Import pack</label>
       <input id="pack-in" type="file" accept=".json,application/json" hidden onChange={onPack} />
-      <button className="btn" onClick={() => setResearching(true)}>✦ Research a company</button>
+      <button className="btn" onClick={() => setResearching(true)}>✦ Research a company</button></>}
       {researching && <ResearchDrawer onClose={() => setResearching(false)} onDone={(slug) => { load(); set({ company: slug }); setResearching(false); toast(`Research imported: ${slug}`); }} />}
     </>
   );
@@ -485,9 +486,10 @@ function ResearchedCompany({ st, set, go, toast, conn }) {
   const [err, setErr] = useState(null);
   const [tab, setTab] = useState("evidence");
   const slug = st.company;
-  useEffect(() => { api.profile(slug).then(setP).catch((e) => setErr(e.message)); }, [slug]);
+  const live = conn && conn.mode === "api";
+  useEffect(() => { (live ? api.profile(slug) : Promise.resolve().then(() => offline.profile(slug))).then(setP).catch((e) => setErr(e.message)); }, [slug, live]);
   if (err) return <div className="page"><div className="callout risk">Could not load {slug}: {err}</div><div className="row"><button className="btn" onClick={() => set({ company: "helioops" })}>Back to HelioOps</button></div></div>;
-  if (!p) return <div className="page"><p className="muted">Loading company profile from Postgres…</p></div>;
+  if (!p) return <div className="page"><p className="muted">Loading company profile…</p></div>;
   const a = p.account, claims = p.claims, byName = (n) => claims.find((c) => c.name === n);
   const round = p.funding_rounds[p.funding_rounds.length - 1];
   const raise = byName("Series A amount") || claims.find((c) => /amount/i.test(c.name) && c.status !== "disputed");
@@ -510,7 +512,7 @@ function ResearchedCompany({ st, set, go, toast, conn }) {
           <h1>{a.name} <span className="muted" style={{ fontWeight: 400, fontSize: 15 }}>· {a.description}</span></h1>
           <p>{[a.sub_segment, a.company_stage, [a.billing_city, a.billing_country].filter(Boolean).join(", "), a.founded_year && `founded ${a.founded_year}`, a.website].filter(Boolean).join(" · ")}</p>
         </div>
-        <div className="row"><CompanyPicker st={st} set={set} conn={conn} toast={toast} /></div>
+        <div className="row"><CompanyPicker st={st} set={set} conn={conn} toast={toast} />{offline.hasPrimer(slug) && <button className="btn primary" onClick={() => go("primer")}>Open Company Primer →</button>}</div>
       </div>
 
       <div className="callout warn">
@@ -540,7 +542,7 @@ function ResearchedCompany({ st, set, go, toast, conn }) {
               <tr key={c.id}><td>{c.name}{c.is_critical && <span className="muted small"> · critical</span>}</td><td className="num">{c.value_text}</td><td><Tag s={c.status} /></td><td><SourceCell c={c} /></td></tr>))}</tbody>
           </table></div>
         )}
-        {tab === "ai" && <AiLandscape slug={slug} name={a.name} />}
+        {tab === "ai" && <AiLandscape slug={slug} name={a.name} live={live} />}
         {tab === "people" && (
           <div className="grid g2">
             <div className="stack"><span className="eyebrow">Founders and leadership</span>

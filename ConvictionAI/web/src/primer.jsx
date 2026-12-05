@@ -88,7 +88,7 @@ export function Primer({ conn, go, toast, set }) {
           <p>For: {P.reader}. As of {fmtDate(d.as_of)}. Public sources only: {d.sources.length} sources, every number linked. Estimates show their inputs and formula; anything not public is marked Missing.</p>
         </div>
         <div className="row no-print">
-          {live && <button className="btn" onClick={() => { set({ company: SLUG }); go("company"); }}>Open Autire in Company 360</button>}
+          <button className="btn" onClick={() => { set({ company: SLUG, mode: "vc" }); go("company"); }}>Open Autire in Company 360</button>
           <button className="btn primary" onClick={() => { toast && toast("Opening print dialog: choose “Save as PDF”"); setTimeout(() => window.print(), 300); }}>Print / Save as PDF</button>
         </div>
       </div>
@@ -134,7 +134,13 @@ export function Primer({ conn, go, toast, set }) {
       </Section>
 
       {/* 2 ---------------------------------------------------------------- */}
-      <Section id="p-market" num="2" title="Market & customers" lede="Sized bottom-up from sourced inputs. These are estimates, so the formula sits next to every one.">
+      <Section id="p-market" num="2" title="Market & customers" lede="Who buys, then the market sized bottom-up from sourced inputs. Estimates show their formula.">
+        {P.customers && <div className="panel">
+          <div className="panel-head"><h3>Customers: the buyer</h3><span className="small muted">Facts sourced; who-decides and budget are inferences, tagged as such</span></div>
+          <span className="small">{P.customers.summary}</span>
+          <div className="table-wrap"><table><tbody>{P.customers.persona.map((x) => (
+            <tr key={x.label}><td className="small muted" style={{ width: 170 }}>{x.label}</td><td className="small">{x.value}{x.note && <><br /><span className="muted">{x.note}</span></>}</td><td style={{ whiteSpace: "nowrap" }}><Tag s={x.status} /> <Ref id={x.source} /></td></tr>))}</tbody></table></div>
+        </div>}
         <div className="grid g4">
           <div className="panel"><Kpi label="Plans audited per year" value={int(inp.audits_per_year.value)} status={inp.audits_per_year.status} refs={<Ref id={inp.audits_per_year.source} />} /></div>
           <div className="panel"><Kpi label="Audit fee pool (services)" value={`${money(C.market.fee_pool_low)}–${money(C.market.fee_pool_high)}`} status="calculated" sub="estimate" /></div>
@@ -196,10 +202,11 @@ export function Primer({ conn, go, toast, set }) {
 
       {/* 3 ---------------------------------------------------------------- */}
       <Section id="p-competition" num="3" title="Competitive landscape" lede="EBP specialists, horizontal AI audit platforms, incumbent suites and firm-built tools.">
-        <div className="grid g4">
+        <div className="grid g4 p-g5">
           <div className="panel"><Kpi label={`VC raised since ${fmtDate(C.funding.since)} (disclosed)`} value={money(C.funding.disclosed_usd_m * 1e6)} status="calculated" sub={C.funding.disclosed_rounds.map((r) => `${r.name} $${r.usd_m}M`).join(" · ")} /></div>
           <div className="panel"><Kpi label="Rounds with undisclosed amounts" value={C.funding.undisclosed_rounds.length} status="missing" sub={C.funding.undisclosed_rounds.map((r) => r.name).join(", ") + " · plus Autire's own"} /></div>
-          <div className="panel"><Kpi label="Founded since 2017 (in this set)" value={C.funding.founded_since_2017} status="calculated" sub={`years: ${C.funding.founded_years.join(", ")}`} /></div>
+          <div className="panel"><Kpi label={`Founded since ${C.funding.since.slice(0, 4)} (last 3 years)`} value={C.funding.founded_in_window} status="calculated" sub={`in this set; founding years ${C.funding.founded_years.join(", ")}`} /></div>
+          <div className="panel"><Kpi label="Direct competitors (EBP-specific)" value={C.funding.direct_competitors} status="calculated" sub={`OnPoint EBP, AuditMiner, BDO EBP Bot · ${C.funding.competitors - C.funding.direct_competitors} adjacent`} /></div>
           <div className="panel"><Kpi label="Competitors shipping audit agents" value={aiComp.filter((c) => /agent/i.test(c.name + c.detail)).length} status="company" sub="DataSnipper, Fieldguide, Wolters Kluwer" /></div>
         </div>
         <div className="panel">
@@ -213,7 +220,7 @@ export function Primer({ conn, go, toast, set }) {
                   <td className="small">{c.ai}{c.ai_date && <span className="muted"> ({fmtDate(c.ai_date)})</span>}</td><td style={{ whiteSpace: "nowrap" }}><Refs ids={c.sources} /></td></tr>))}
             </tbody>
           </table></div>
-          <span className="small muted">Funding window: the last 3 years. Undisclosed amounts are counted, never estimated. A "founded" count from a hand-picked set is a sample, not a census; Pitchbook would give the full count in v2.</span>
+          <span className="small muted">Funding window: the last 3 years. Undisclosed amounts are counted, never estimated. No company in this hand-picked set was founded in the last 3 years; that is a sample, not a census, and the category-wide count (not found in public sources) is a Pitchbook pull for v2.</span>
         </div>
       </Section>
 

@@ -209,7 +209,8 @@ export function primerFunding(competitors, since, targetFounded = null) {
     since, disclosed_usd_m: disclosed.reduce((s, c) => s + c.funding_usd_m, 0),
     disclosed_rounds: disclosed.map((c) => ({ name: c.name, usd_m: c.funding_usd_m, date: c.funding_date })),
     undisclosed_rounds: window.filter((c) => c.funding_usd_m == null).map((c) => ({ name: c.name, date: c.funding_date })),
-    founded_years: founded, founded_since_2017: founded.filter((y) => y >= 2017).length,
+    founded_years: founded, founded_in_window: founded.filter((y) => y >= Number(since.slice(0, 4))).length,
+    direct_competitors: competitors.filter((c) => c.direct).length, competitors: competitors.length,
   };
 }
 
