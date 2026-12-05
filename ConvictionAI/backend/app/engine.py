@@ -231,7 +231,8 @@ def primer_funding(competitors: List[dict], since: str, target_founded: Optional
     return {"since": since, "disclosed_usd_m": sum(c["funding_usd_m"] for c in disclosed),
             "disclosed_rounds": [{"name": c["name"], "usd_m": c["funding_usd_m"], "date": c["funding_date"]} for c in disclosed],
             "undisclosed_rounds": [{"name": c["name"], "date": c["funding_date"]} for c in window if c.get("funding_usd_m") is None],
-            "founded_years": founded, "founded_since_2017": sum(1 for y in founded if y >= 2017)}
+            "founded_years": founded, "founded_in_window": sum(1 for y in founded if y >= int(since[:4])),
+            "direct_competitors": sum(1 for c in competitors if c.get("direct")), "competitors": len(competitors)}
 
 
 def primer_reviews(entries: List[dict]) -> List[dict]:

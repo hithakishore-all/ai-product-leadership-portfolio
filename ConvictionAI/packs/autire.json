@@ -523,6 +523,31 @@
       "url": "https://g2.com/products/caseware/reviews_and_filters?page=2",
       "retrieved": "2026-12-04",
       "kind": "database"
+    },
+    {
+      "id": "s61",
+      "publisher": "CPA.com (AICPA and CPA.com release)",
+      "title": "AICPA and CPA.com Launch OnPoint EBP on CaseWare Cloud Platform",
+      "url": "https://www.cpa.com/news/aicpa-and-cpacom-launch-onpoint-ebp-caseware-cloud-platform",
+      "published": "2020-06-25",
+      "retrieved": "2026-12-05",
+      "kind": "company"
+    },
+    {
+      "id": "s62",
+      "publisher": "Caseware (blog)",
+      "title": "How Baker Tilly Transformed Their EBP Audit Practice",
+      "url": "https://www.caseware.com/resources/blog/how-baker-tilly-transformed-their-ebp-audit-practice",
+      "retrieved": "2026-12-05",
+      "kind": "company"
+    },
+    {
+      "id": "s63",
+      "publisher": "LBMC",
+      "title": "Employee Benefit Plan Audit services",
+      "url": "https://www.lbmc.com/services/audit-assurance/employee-benefit-plan-audit/",
+      "retrieved": "2026-12-05",
+      "kind": "company"
     }
   ],
   "account": {
@@ -1217,7 +1242,8 @@
           "s14",
           "s15"
         ],
-        "note": "Launched in 2020 for limited-scope 401(k) audits; expanded in 2023 to 403(b), defined benefit and health and welfare plans."
+        "note": "Launched in 2020 for limited-scope 401(k) audits; expanded in 2023 to 403(b), defined benefit and health and welfare plans.",
+        "direct": true
       },
       {
         "id": "c-auditminer",
@@ -1234,7 +1260,8 @@
         "sources": [
           "s31",
           "s32"
-        ]
+        ],
+        "direct": true
       },
       {
         "id": "c-fieldguide",
@@ -1251,7 +1278,8 @@
         "sources": [
           "s26",
           "s57"
-        ]
+        ],
+        "direct": false
       },
       {
         "id": "c-datasnipper",
@@ -1270,7 +1298,8 @@
           "s58",
           "s53",
           "s29"
-        ]
+        ],
+        "direct": false
       },
       {
         "id": "c-wk",
@@ -1288,7 +1317,8 @@
           "s54",
           "s30",
           "s40"
-        ]
+        ],
+        "direct": false
       },
       {
         "id": "c-tr",
@@ -1306,7 +1336,8 @@
           "s52",
           "s26",
           "s33"
-        ]
+        ],
+        "direct": false
       },
       {
         "id": "c-bdo",
@@ -1322,7 +1353,8 @@
         "status": "company",
         "sources": [
           "s22"
-        ]
+        ],
+        "direct": true
       }
     ],
     "funding_window_start": "2023-12-04",
@@ -1755,6 +1787,48 @@
       "What is Serent's AI plan for Autire: build agents in-house or partner, with what team and budget?",
       "Do customer contracts allow de-identified data to be used to improve models?",
       "Is a buy-and-build thesis in scope (data extraction, Form 5500 prep, adjacent plan types), so v2 can screen add-ons?"
-    ]
+    ],
+    "customers": {
+      "summary": "The buyer is a CPA firm's employee benefit plan audit practice, led by an EBP practice leader (a partner). Specialist practices that run hundreds of audits a year get the most value; the long tail of firms doing a handful each year is harder to win.",
+      "persona": [
+        {
+          "label": "Who decides",
+          "value": "EBP audit practice leader (a partner), with the firm's technical or quality partner; audit seniors and managers are the daily users",
+          "status": "inferred",
+          "source": "s62",
+          "note": "Baker Tilly's rollout of an EBP audit platform centred on its EBP practice leader and technical partner."
+        },
+        {
+          "label": "Context",
+          "value": "A concentrated, specialist workload: one top practice audits about 600 plans a year, while in 2020 a little more than half of the 5,000 firms doing EBP audits did four or fewer",
+          "status": "third",
+          "source": "s61"
+        },
+        {
+          "label": "What they are trying to fix",
+          "value": "Hours per audit and DOL inspection risk: errors can bring penalties or put licensure at risk",
+          "status": "company",
+          "source": "s8"
+        },
+        {
+          "label": "Who holds the budget",
+          "value": "The firm's audit and assurance leadership: Autire is bought at firm level on an Order Form with committed plan-audit counts, not per user",
+          "status": "inferred",
+          "source": "s13"
+        },
+        {
+          "label": "Technical sophistication",
+          "value": "Moderate: CPA-trained and process-driven, but used to manual data entry and on-premise tools; a browser-based product with nothing to install fits",
+          "status": "inferred",
+          "source": "s61"
+        },
+        {
+          "label": "Channel",
+          "value": "Association programmes such as CPAmerica, whose member firms get Autire as a Preferred Provider",
+          "status": "third",
+          "source": "s7"
+        }
+      ]
+    }
   }
 }

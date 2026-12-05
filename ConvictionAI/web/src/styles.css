@@ -210,6 +210,9 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 @media (max-width: 1100px) { .p-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .p-sources { columns: 1; } }
 @media (max-width: 860px) { .p-flow { grid-template-columns: minmax(0, 1fr); } .p-nav { top: 0; } }
 
+.p-g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .p-g5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* Print / Save as PDF: one section per page, light ink, no app chrome. */
 @media print {
   :root, :root[data-theme="dark"] { --bg: #fff; --panel: #fff; --panel2: #f6f8fb; --ink: #0d1726; --muted: #4b5666; --faint: #7a8595; --line: #d5dbe3;
@@ -231,6 +234,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   .primer #p-market { zoom: 0.74; }
   .primer #p-sources, .primer #p-competition, .primer #p-ai { zoom: 0.88; }
   .primer .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .primer .p-g5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
   .primer .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .primer .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .primer .g-main { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) !important; }

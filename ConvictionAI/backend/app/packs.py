@@ -130,6 +130,11 @@ def validate_primer(pr: dict, sources: dict) -> List[str]:
                 p.append(f"Primer overview '{item.get('label')}': a missing item cannot have a value.")
         elif not ok(item.get("source")):
             p.append(f"Primer overview '{item.get('label')}' needs a source id from 'sources'.")
+    for item in (pr.get("customers") or {}).get("persona", []):
+        if item.get("status") not in STATUSES:
+            p.append(f"Primer customer persona '{item.get('label')}': status must be one of {sorted(STATUSES)}.")
+        elif item.get("status") != "missing" and not ok(item.get("source")):
+            p.append(f"Primer customer persona '{item.get('label')}' needs a source id from 'sources' (inferences cite the evidence behind them).")
     inputs = (pr.get("market") or {}).get("inputs") or {}
     for k in PRIMER_INPUTS:
         x = inputs.get(k)
