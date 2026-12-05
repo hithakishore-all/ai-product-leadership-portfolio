@@ -5,12 +5,14 @@ import { Overview, Markets, Flows, MarketMap, Thesis, Pipeline } from "./screens
 import { Company, Underwriting, DEFAULT_UW, DEFAULT_LBO } from "./screens2.jsx";
 import { Decision, SUGGESTIONS, answer } from "./screens3.jsx";
 import { AddonScreener, ExitReadiness } from "./screens4.jsx";
+import { Primer } from "./primer.jsx";
 import { api } from "./api.js";
 const { useState, useEffect, useRef } = React;
 
 const ROUTES = [
   ["Discover", [["overview", "Overview"], ["markets", "Opportunity Radar"], ["flows", "Capital Flows"], ["map", "Market Map"]]],
   ["Qualify", [["thesis", "Fund Thesis"], ["pipeline", "Deal Pipeline"], ["company", "Company 360"]]],
+  ["Diligence", [["primer", "Company Primer"]]],
   ["Decide", [["underwriting", "Underwriting"], ["decision", "Decision & IC Memo"]]],
   ["Value creation", [["addons", "Add-on Screener"], ["exit", "Exit Readiness"]]],
 ];
@@ -55,7 +57,7 @@ function App() {
   const m = helioMetrics(st);
   const fit = thesisFit(st.thesis, m, st);
   const props = { st, set, go, toast, fit, conn };
-  const Screen = { overview: Overview, markets: Markets, flows: Flows, map: MarketMap, thesis: Thesis, pipeline: Pipeline, company: Company, underwriting: Underwriting, decision: Decision, addons: AddonScreener, exit: ExitReadiness }[route];
+  const Screen = { overview: Overview, markets: Markets, flows: Flows, map: MarketMap, thesis: Thesis, pipeline: Pipeline, company: Company, underwriting: Underwriting, decision: Decision, addons: AddonScreener, exit: ExitReadiness, primer: Primer }[route];
   const exceptions = st.mode === "vc" ? (st.dataRoom && !st.nrrResolution ? 1 : 0) : st.qoeReviewed ? 0 : 1;
 
   const submitAsk = (q) => { const text = q || ask; if (!text.trim()) return; setReply({ q: text, ...answer(text, st) }); setAskOpen(false); };
@@ -67,7 +69,7 @@ function App() {
         <nav className="nav" aria-label="Main">
           {ROUTES.map(([g, items]) => (
             <React.Fragment key={g}><div className="nav-group">{g}</div>
-              {items.map(([k, l]) => <a key={k} href={"#" + k} className={route === k ? "on" : ""} onClick={(e) => { e.preventDefault(); go(k); }}>{k === "company" && st.mode === "pe" ? "Target Profile" : l}{k === "company" && exceptions > 0 && <span className="pip">{exceptions}</span>}</a>)}
+              {items.map(([k, l]) => <a key={k} href={"#" + k} className={route === k ? "on" : ""} onClick={(e) => { e.preventDefault(); go(k); }}>{k === "company" && st.mode === "pe" ? "Target Profile" : l}{k === "company" && exceptions > 0 && <span className="pip">{exceptions}</span>}{k === "primer" && <span className="pip" style={{ background: "#0f3436", color: "#7fe3e4" }}>new</span>}</a>)}
             </React.Fragment>))}
         </nav>
         <div className="rail-foot">

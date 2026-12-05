@@ -180,3 +180,63 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   .memo { padding: 18px; }
 }
 @media (max-width: 520px) { .g4 { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Private Company Primer (v2.0) ---------- */
+.p-nav { display: flex; flex-wrap: wrap; gap: 4px; position: sticky; top: 58px; z-index: 4; background: var(--bg); padding: 6px 0; border-bottom: 1px solid var(--line); }
+.p-nav .btn b { color: var(--accent); }
+.p-section { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 110px; padding-top: 6px; }
+.p-sec-head { display: flex; gap: 12px; align-items: center; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.p-num { width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: var(--panel); display: grid; place-items: center; font-weight: 700; font-family: var(--f-num); flex: none; }
+.p-h2 { font-size: 18px; letter-spacing: -0.01em; }
+.p-ref { color: var(--accent); text-decoration: none; font-family: var(--f-num); font-size: 10.5px; vertical-align: super; margin-left: 1px; white-space: nowrap; }
+.p-ref:hover { text-decoration: underline; }
+.p-timeline { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.p-timeline li { display: grid; grid-template-columns: 74px 1fr; gap: 8px; font-size: 13px; position: relative; }
+.p-timeline li::before { content: ""; position: absolute; left: -20px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.formula-cell { font-family: var(--f-num); }
+.p-dots { display: inline-flex; gap: 3px; }
+.p-dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--accent); display: inline-block; }
+.p-dots i.on { background: var(--accent); }
+.p-ready { align-items: flex-start; }
+.p-ready-label { font-size: 30px; font-weight: 750; letter-spacing: -0.02em; color: var(--warn); line-height: 1.1; }
+.p-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.p-q li { font-size: 14px; }
+.p-flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.p-step { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 4px; position: relative; }
+.p-step-n { width: 22px; height: 22px; border-radius: 50%; background: var(--accentsoft); color: var(--accent); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.p-sources { margin: 0; padding-left: 26px; columns: 2; column-gap: 28px; }
+.p-sources li { break-inside: avoid; margin-bottom: 5px; }
+.p-sources a { color: var(--accent); text-decoration: none; }
+@media (max-width: 1100px) { .p-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .p-sources { columns: 1; } }
+@media (max-width: 860px) { .p-flow { grid-template-columns: minmax(0, 1fr); } .p-nav { top: 0; } }
+
+/* Print / Save as PDF: one section per page, light ink, no app chrome. */
+@media print {
+  :root, :root[data-theme="dark"] { --bg: #fff; --panel: #fff; --panel2: #f6f8fb; --ink: #0d1726; --muted: #4b5666; --faint: #7a8595; --line: #d5dbe3;
+    --accent: #0c7f86; --accentsoft: #dff1f1; --ok: #2c7a4b; --oksoft: #e2f2e8; --warn: #a8660b; --warnsoft: #fbefd9; --risk: #b3322b; --risksoft: #f9e1df; --c2: #4a5fc1; --c5: #c27b12; }
+  @page { size: letter landscape; margin: 0.35in; }
+  body { background: #fff; font-size: 11px; }
+  .rail, .banner, .topbar, .no-print, .toast { display: none !important; }
+  .app { display: block; }
+  .page { padding: 0; gap: 10px; max-width: none; }
+  .primer .p-section { break-before: page; }
+  .primer .p-verdict { margin-top: 18px; font-size: 14px; }
+  .panel, .callout, tr, .p-step { break-inside: avoid; }
+  .panel { padding: 10px; gap: 8px; }
+  .p-ref { color: #0c7f86; }
+  a { color: inherit; }
+  .grid { gap: 10px; }
+  .kpi .v { font-size: 18px; }
+  .primer { zoom: 0.8; }
+  .primer #p-market { zoom: 0.74; }
+  .primer #p-sources, .primer #p-competition, .primer #p-ai { zoom: 0.88; }
+  .primer .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .primer .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .primer .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .primer .g-main { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) !important; }
+  .primer .p-flow { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .primer .strip { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .primer .p-sources { columns: 3; font-size: 11px; }
+  .primer .p-section#p-questions, .primer .p-section#p-process { break-before: avoid; }
+  td { padding: 5px 8px; }
+}

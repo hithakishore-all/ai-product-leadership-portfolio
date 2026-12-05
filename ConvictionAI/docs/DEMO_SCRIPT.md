@@ -78,10 +78,21 @@ Live research depends on Wi-Fi and the web, and takes 1–3 minutes. If it's slo
 For a growth-equity sponsor such as Serent Capital: Opening (sponsor framing) → Radar with **Exclude top 5** → HelioOps NRR (Company 360) → PE mode LBO-lite → **ParentSquare** in Company 360 → **Add-on Screener** → **Exit Readiness** → close. Needs live mode (`make db`, `make run`) for ParentSquare in Company 360; the two value-creation screens also work offline.
 
 1. **Company 360 → ParentSquare · researched.** Serent's 2021 growth investment; amount shows **Undisclosed**; 8 private metrics Missing; the 99.4% figure is district (logo) retention, not revenue retention; HQ is Disputed (Goleta vs Santa Barbara).
-2. **Add-on Screener.** Onflo 75, Edlio 66, Apptegy 62, Bloomz 57, SchoolStatus 40. Expand Onflo: inbound service desk + ParentSquare's outbound messaging. Drag **Availability** right: Bloomz passes Apptegy. KEV Group is a comparable exit, not a target.
-3. **Exit Readiness.** 17% on public evidence; Serent's hold 5.2 years vs KEV Group's 6.5; the timing callout is labelled Inferred. **Copy sale-prep plan**: ARR ledger, sell-side QoE, monthly P&L, customer-level ARR first.
+2. **AI landscape tab** (still in Company 360). Seven AI capabilities live, including an AI assistant on school websites; SchoolStatus already ships predictive absence warnings. Top recommendation: chronic-absence early warning (big bet); quick wins: the assistant inside the family app, and a post copilot for Remind's teachers. Every recommendation is labelled Inferred and links its evidence.
+3. **Add-on Screener.** Onflo 75, Edlio 66, Apptegy 62, Bloomz 57, SchoolStatus 40. Expand Onflo: inbound service desk + ParentSquare's outbound messaging. Drag **Availability** right: Bloomz passes Apptegy. KEV Group is a comparable exit, not a target.
+4. **Exit Readiness.** 17% on public evidence; Serent's hold 5.2 years vs KEV Group's 6.5; the timing callout is labelled Inferred. **Copy sale-prep plan**: ARR ledger, sell-side QoE, monthly P&L, customer-level ARR first.
 
 > "Diligence that recomputes what it can and flags what it can't, a buy-and-build screen whose reasoning you can argue with, and an exit checklist built from evidence. Where would you push on it?"
+
+## Version 2: Autire primer (8 minutes)
+
+1. **Frame (30s).** "A VP has a CEO call tomorrow with Autire, a Serent company. Public data only. Here's the primer, and how it was built."
+2. **Diligence → Company Primer (1 min).** Read the short version aloud. Point at the strip: 60 sources, 26 facts, 4 engine estimates, 10 gaps for the call.
+3. **Market (1.5 min).** "Every estimate shows its inputs and formula." 86,863 plans × $750 (the only public per-plan price, BDO's EBP Bot) ≈ $65.1M software TAM. Downside $50.5M if the plan count predates DOL's participant-count change. No EBP-specific CAGR exists, and the screen says so.
+4. **Competition and comps (1.5 min).** $175M of disclosed VC in three years (DataSnipper, Fieldguide), with AuditMiner's round counted as undisclosed rather than guessed. Comps median 3.6x; SafeSend 10.0x shows strategic appetite.
+5. **Reviews and AI readiness (1.5 min).** "Autire has no G2 or Capterra reviews. That is shown as Missing, not zero: it's a finding." AI readiness: Developing, 12 of 20, strong in-workflow AI, no agentic features, no visible AI hiring.
+6. **Bull/bear and questions (1 min).** The related-party question (PriceKubecka) and the benchmark-sample question are the two to open the call with.
+7. **Process (1 min).** Scroll to "How this was built", then click Print / Save as PDF. "Same pipeline for any company. Next version plugs Pitchbook, AlphaSense/Tegus and the DOL Form 5500 dataset into the research step."
 
 ## Likely questions
 

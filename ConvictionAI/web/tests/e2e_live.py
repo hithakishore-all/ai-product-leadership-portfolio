@@ -50,6 +50,13 @@ with sync_playwright() as p:
     pg.click("nav >> text=Deal Pipeline")
     check(pg.locator(".col", has_text="Diligence").locator("text=Tracewell").count() == 1, "after reload, pipeline read back from Postgres")
     pg.screenshot(path=str(shots / "live-pipeline.png"))
+    # Private Company Primer (v2.0): live numbers come from engine.py through the API
+    pg.click("nav >> text=Company Primer"); pg.wait_for_selector("text=Autire: private company primer", timeout=8000)
+    check(pg.locator("text=≈ $65.1M").count() >= 1, "primer software TAM computed by the engine ($65.1M)")
+    check(pg.locator(".p-ready-label", has_text="Developing").count() == 1, "AI readiness classified Developing")
+    check(pg.locator("text=Autire: no reviews found").count() == 1, "missing reviews shown as Missing, not zero")
+    check(pg.locator(".p-sources li").count() == len(api("/api/accounts/autire/primer")["sources"]), "every source listed")
+    pg.screenshot(path=str(shots / "live-primer.png"))
     # Reset reseeds the database
     pg.click("text=Reset demo"); pg.wait_for_selector("text=Postgres reseeded", timeout=8000)
     check(next(x for x in api("/api/opportunities") if x["id"] == "d3")["stage_name"] == "Qualified", "Reset demo reseeds Postgres")

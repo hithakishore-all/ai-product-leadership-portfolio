@@ -190,3 +190,32 @@ CREATE TABLE addon_target__c (
   rationale            JSONB NOT NULL DEFAULT '{}'::jsonb,   -- one sentence per criterion
   stage                TEXT NOT NULL DEFAULT 'Screen' CHECK (stage IN ('Screen', 'Approach', 'Diligence', 'Passed'))
 );
+
+-- AI landscape for a company: AI it uses, competitors' AI, and recommended AI growth options (custom object).
+-- Opportunities are analyst inferences scored 1-5 on impact and effort; the quadrant is computed by engine.ai_quadrant.
+CREATE TABLE ai_signal__c (
+  id            TEXT PRIMARY KEY,                    -- 'ps-ai-assistant'
+  account_id    INTEGER NOT NULL REFERENCES account(id) ON DELETE CASCADE,
+  kind          TEXT NOT NULL CHECK (kind IN ('in_use', 'competitor', 'opportunity')),
+  title         TEXT NOT NULL,
+  detail        TEXT,
+  company       TEXT,                                -- competitor name (kind = competitor)
+  users         TEXT,                                -- who benefits (kind = opportunity)
+  rationale     TEXT,                                -- why, citing evidence (kind = opportunity)
+  stage         TEXT CHECK (stage IN ('live', 'planned', 'unknown')),
+  status        TEXT NOT NULL CHECK (status IN ('verified','calculated','company','third','inferred','assumption','missing','disputed')),
+  impact        SMALLINT CHECK (impact BETWEEN 1 AND 5),
+  effort        SMALLINT CHECK (effort BETWEEN 1 AND 5),
+  sources       JSONB NOT NULL DEFAULT '[]'::jsonb,  -- [{title, url, published}]
+  sort_order    INTEGER NOT NULL DEFAULT 0
+);
+
+-- Private Company Primer (v2.0): one row per researched company. The researched inputs live in `data`
+-- (every fact carries its source id); all derived numbers (market sizing, comps statistics, review
+-- aggregates, AI readiness) are computed on read by engine.primer_computed, never stored.
+CREATE TABLE primer__c (
+  account_id    INTEGER PRIMARY KEY REFERENCES account(id) ON DELETE CASCADE,
+  as_of         DATE NOT NULL,
+  data          JSONB NOT NULL,                      -- the pack's `primer` section
+  sources       JSONB NOT NULL DEFAULT '[]'::jsonb   -- the pack's `sources`, so every id resolves to a URL
+);

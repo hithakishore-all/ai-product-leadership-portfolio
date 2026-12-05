@@ -6,7 +6,9 @@ Conviction AI is an investment-intelligence workspace for venture capital and pr
 
 ![Conviction AI: the claimed 124% NRR recomputed at 113% from customer-level rows stored in Postgres](docs/screenshots/03-nrr-contradiction.png)
 
-> **Demo data.** HelioOps, Crestline and every other demo company, fund, round and metric are **fictional**. The one exception is **ClearOps**, a real company researched from public sources: every ClearOps fact links to the page it came from, and anything not public is shown as *Missing*. Nothing here is investment advice, and no paid data provider is connected.
+> **Demo data.** HelioOps, Crestline and every other demo company, fund, round and metric are **fictional**. The exceptions are **ClearOps**, **ParentSquare** and **Autire**, real companies researched from public sources: every fact links to the page it came from, and anything not public is shown as *Missing*. Nothing here is investment advice, and no paid data provider is connected.
+
+> **New in 2.0: Private Company Primer.** A seven-section primer on **Autire** (Serent Capital, March 2026) for a VP the night before a CEO call: overview, market sizing with formulas, competitors and funding, public comps and M&A multiples, review sentiment, AI readiness, bull/bear and diligence. 60 public sources, every number linked, one printable page per section. [Jump to it](#private-company-primer-v20).
 
 ## Contents
 
@@ -16,6 +18,7 @@ Conviction AI is an investment-intelligence workspace for venture capital and pr
 - [Using the UI: the 5-minute walkthrough](#using-the-ui-the-5-minute-walkthrough)
 - [The demo companies](#the-demo-companies)
 - [How it works](#how-it-works)
+- [Private Company Primer (v2.0)](#private-company-primer-v20)
 - [Value creation: buy-and-build and exit readiness](#value-creation-buy-and-build-and-exit-readiness)
 - [Data model](#data-model)
 - [Real companies: company packs](#real-companies-company-packs)
@@ -84,7 +87,7 @@ That's the **offline demo**: every screen works, and your changes (deal moves, r
 | **Offline demo** | A browser | All screens, bundled demo data, changes saved in your browser | `open web/dist/index.html` |
 | **Full stack (live)** | Postgres, Python 3.9+, Node 18+ | UI served by FastAPI, every read and write goes to Postgres, cohort CSV upload, company-pack import, audit trail, API docs at `/docs` | `make doctor` → `make setup` → `make db` → `make run` |
 | **Live research** (optional) | Full stack + an [Anthropic API key](https://console.anthropic.com) | Type any company name; a Claude research agent searches the web and builds a sourced company pack in 1–3 minutes | Add `ANTHROPIC_API_KEY` to `.env`, restart `make run` |
-| **Developer** | Same as full stack | Edit `web/src`, rebuild the single HTML file, run 46 automated tests | `make build`, `make test` |
+| **Developer** | Same as full stack | Edit `web/src`, rebuild the single HTML file, run 50 automated tests | `make build`, `make test` |
 
 The UI decides its mode by itself. Served by the API at `http://localhost:8000`, the top-right badge reads **● Live · Postgres via API**. Opened as a file, it reads **Offline**. The screens and the design are identical in both.
 
@@ -103,7 +106,9 @@ The left navigation follows the investment workflow: **Discover → Qualify → 
 9. **PE mode.** Switch to **PE Buyout**. Crestline Field Systems replaces HelioOps; the question becomes "can we buy durable cash flow at a price that returns capital?" In **LBO-lite**, tick which EBITDA adjustments you accept: pricing the deal on seller-adjusted EBITDA while accepting only $9.4M cuts IRR from 15.9% to 9.9% and pushes leverage to 4.68x against a 4.0x cap.
 10. **Researched company.** In Company 360, choose **ClearOps · researched** from the company picker (live mode). Everything shown came from five public sources; six critical metrics are *Missing* and three facts are *Disputed*, so coverage is 30% and the recommendation is *More diligence*. **Copy data-room request** lists exactly what to ask the company for.
 11. **Research any company live** (needs an API key). In Company 360, click **✦ Research a company**, type a name (and an optional hint such as city or sector) and click **Start research**. The agent log shows each web search as it happens. When it finishes, **Open in Company 360** shows the new company with every fact linked, private financials *Missing*, and the recommendation *More diligence*. The pack is also saved to `packs/` so it survives **Reset demo** ([screenshot](docs/screenshots/09-live-research.png)).
-12. **Value creation (sponsor view).** Under **Value creation**, open **Add-on Screener** and **Exit Readiness** for ParentSquare, a real Serent Capital company. See the next section. Both work offline too.
+12. **AI landscape.** On a researched company (ClearOps or ParentSquare), open the **AI landscape** tab: the AI it already ships and what's planned, what competitors ship (all sourced), and recommended AI growth options ranked by impact and effort on a quick-win / big-bet matrix. Recommendations are labelled *Inferred* and each cites the evidence behind it ([screenshot](docs/screenshots/13-ai-landscape.png)).
+13. **Company Primer (v2.0).** Open **Diligence → Company Primer**: the seven-section primer on Autire. Jump between sections with the chips, hover any [n] to see its source, then **Print / Save as PDF** for the one-page-per-section version ([screenshot](docs/screenshots/14-primer-autire.png)).
+13. **Value creation (sponsor view).** Under **Value creation**, open **Add-on Screener** and **Exit Readiness** for ParentSquare, a real Serent Capital company. See the next section. Both work offline too.
 
 **Reset demo** (bottom left) puts everything back. In live mode it reseeds Postgres.
 
@@ -164,6 +169,27 @@ The full component and sequence diagrams, and the reasons behind each design dec
 
 ![Architecture](docs/architecture.svg)
 
+## Private Company Primer (v2.0)
+
+**Diligence → Company Primer** builds the brief a VP reads the night before a CEO call, from a researched company pack. The first one is **Autire**, a Serent Capital portfolio company (EBP audit software for CPA firms).
+
+![Private Company Primer: Autire](docs/screenshots/14-primer-autire.png)
+
+| Section | What it shows | Where the numbers come from |
+| --- | --- | --- |
+| 1. Company overview | What it does, plans covered, founder and CTO, ownership, business model, timeline; disputed facts kept side by side | Press releases, company site captures, CB Insights |
+| 2. Market & customers | Plans audited per year, audit fee pool, software TAM, downside case, auditor hours; growth; who does the audits; tailwinds and headwinds | **Sourced inputs × engine formulas.** 86,863 plans × $750 per plan ≈ $65.1M software TAM; × $8,000–$20,000 fees ≈ $0.69–1.74B fee pool |
+| 3. Competitive landscape | EBP specialists, AI audit platforms, incumbent suites, firm-built tools; VC raised in the last 3 years; founding years; AI releases | Funding releases, CB Insights; undisclosed rounds are counted, never estimated |
+| 4. Comps & M&A | Six public comps with dated LTM EV/Revenue (median 3.6x); SafeSend 10.0x, AuditBoard ≈15x | multiples.vc (FactSet/Morningstar); deal releases |
+| 5. Review sentiment | Autire: no G2/Capterra reviews (shown as Missing, never zero); DataSnipper, Fieldguide, Caseware with weighted ratings, pros and cons | G2, Capterra, Software Advice |
+| 6. AI readiness | 10 signals across product, tech stack and organization, scored 0–2 → **Developing** (12/20) | Each signal sourced; the label is computed |
+| 7. Bull, bear & diligence | Five points each way and six diligence asks, plus 3–5 questions for the deal team | Analyst judgment (tagged Inferred) over linked facts |
+
+- **No LLM arithmetic.** The pack holds only researched inputs; `engine.primer_computed` (Python) and `primerComputed` (JavaScript) compute every estimate, tested to give the same numbers.
+- **The validator** rejects a primer number without a source, a Missing item with a value, an AI readiness score out of range, a bull/bear point with no evidence, or fewer than 3 questions.
+- **Print / Save as PDF** gives a cover page and one landscape page per section, with the source list at the end.
+- Works live (`GET /api/accounts/autire/primer`) and offline (bundled pack, same math). Autire also appears in Company 360 with its evidence board and AI landscape tab.
+
 ## Value creation: buy-and-build and exit readiness
 
 A growth-equity sponsor makes money after the deal: buying add-ons that make the platform worth more, and selling when the company is ready. Two screens apply the same evidence rules to those decisions, using ParentSquare (Serent Capital's 2021 growth investment) and six real candidates researched from public sources.
@@ -196,7 +222,9 @@ Postgres uses **Salesforce names on purpose**. Standard objects keep their Sales
 | `round_participant__c` | Custom | Investor accounts on each round (lead or participant) |
 | `evidence_claim__c` | Custom | Every fact: value, status, source, locator, critical flag, resolution |
 | `customer_arr__c` | Custom | Customer-level opening and ending ARR; NRR/GRR are computed from these rows |
+| `ai_signal__c` | Custom | AI landscape per company: AI in use, competitors' AI (sourced) and recommended AI options with impact and effort scores (inferred) |
 | `addon_target__c` | Custom | Add-on candidates for a platform company: what each adds, owner, availability, five 1–5 scores and their reasoning |
+| `primer__c` | Custom | Private Company Primer inputs per company (each with a source id) and the pack's source list; derived numbers are computed on read |
 
 Evidence statuses: `verified`, `calculated`, `company` (company-reported), `third` (third-party), `inferred`, `assumption`, `missing`, `disputed`. Schema: [`db/schema.sql`](db/schema.sql). Entity diagram: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#data-model).
 
@@ -279,6 +307,8 @@ Interactive docs at **http://localhost:8000/docs** while the app runs. Endpoints
 | POST | `/api/research` | Start a research agent: `{"company": "…", "hint": "…"}` → `{job_id}` (503 without an API key) |
 | GET | `/api/research/{job_id}` | Progress log, then the imported account or the error |
 | POST | `/api/accounts/{slug}/addons` | Add-on candidates ranked with the weights in the body (any of the five criteria) |
+| GET | `/api/accounts/{slug}/ai-landscape` | AI in use, competitors' AI, and AI growth options ranked by priority (2 × impact − effort) with their quadrant |
+| GET | `/api/accounts/{slug}/primer` | Private Company Primer: sourced inputs, source list, evidence counts and every derived number (market sizing, comps statistics, transaction multiples, funding, weighted reviews, AI readiness) |
 | GET | `/api/accounts/{slug}/exit-readiness` | Buyer-diligence checklist, readiness score and sale-prep plan from the evidence on file |
 | POST | `/api/demo/reset` | Reseed the database |
 
@@ -291,6 +321,7 @@ curl -s -X PATCH localhost:8000/api/opportunities/d3 -H 'Content-Type: applicati
      -d '{"stage_name":"Diligence","changed_by":"you"}'
 curl -s localhost:8000/api/opportunities/d3/history
 curl -s -F file=@packs/clearops.json localhost:8000/api/packs
+curl -s localhost:8000/api/accounts/autire/primer | python3 -c "import sys,json;d=json.load(sys.stdin)['computed'];print(d['market']['software_tam'],d['readiness']['label'])"
 ```
 
 ## Testing
@@ -306,8 +337,10 @@ make test
 | `backend/tests/test_packs.py` | 5 | ClearOps pack is valid, unsourced facts and invented metrics are rejected, profile shows gaps and conflicts, re-upload replaces |
 | `backend/tests/test_research.py` | 6 | The research agent, against a scripted fake of the API (no key or network needed): valid pack and progress log, uncited URLs sent back to fix, invented numbers rejected, pause/resume, gives up cleanly, endpoint imports and saves, demo companies protected |
 | `backend/tests/test_value_creation.py` | 6 | Add-on ranking and weights, exit readiness from evidence, add-on pack rules, both endpoints, candidates kept out of Company 360 |
-| `web/tests/engine.test.mjs` | 12 | The browser engine: cohort bridge, NRR/GRR, scenarios, inflection index, no double counting, unknowns lower coverage not score, LBO, add-on ranking and exit readiness matching the server |
-| `web/tests/e2e_live.py` | end to end | A real browser against the running app: data room loads from Postgres, CSV upload persists, pipeline move is audited, reset reseeds |
+| `backend/tests/test_ai_landscape.py` | 3 | Ranking and quadrants, pack rules (unsourced AI facts and evidence-free recommendations rejected), endpoint for ParentSquare and ClearOps |
+| `backend/tests/test_primer.py` | 8 | Autire pack is valid; market sizing, comps median and mean, transaction multiples, funding window, weighted reviews (missing stays missing), AI readiness classification; validator rejects unsourced numbers and bad scores; endpoint |
+| `web/tests/engine.test.mjs` | 16 | The browser engine: cohort bridge, NRR/GRR, scenarios, inflection index, no double counting, unknowns lower coverage not score, LBO, add-on ranking, exit readiness and AI opportunity ranking matching the server; the primer math matching `test_primer.py` |
+| `web/tests/e2e_live.py` | end to end | A real browser against the running app: data room loads from Postgres, CSV upload persists, pipeline move is audited, the Autire primer renders engine numbers and lists every source, reset reseeds |
 
 The end-to-end test needs Playwright (`pip install playwright && python -m playwright install chromium`); start the app, then run `python web/tests/e2e_live.py http://localhost:8000 /tmp/shots`.
 
@@ -323,7 +356,7 @@ ConvictionAI/
 ├── .env.example               connection settings template
 ├── CLAUDE.md                  project rules for AI coding assistants
 ├── db/
-│   ├── schema.sql             Salesforce-shaped data model (14 objects)
+│   ├── schema.sql             Salesforce-shaped data model (16 objects)
 │   └── seed.json              demo data, generated from web/src/data.js
 ├── backend/
 │   ├── app/
@@ -337,14 +370,15 @@ ConvictionAI/
 │   ├── requirements.txt
 │   └── tests/                 pytest: engine, API, packs
 ├── web/
-│   ├── src/                   React screens (screens4.jsx = value creation), UI engine, API client, styles
+│   ├── src/                   React screens (screens4.jsx = value creation, ailandscape.jsx = AI landscape tab, primer.jsx = Private Company Primer), UI engine, API client, styles
 │   ├── build.mjs              bundles everything into one HTML file
 │   ├── dist/index.html        the built app (also the offline demo)
 │   └── tests/                 engine tests + end-to-end browser test
 ├── packs/
 │   ├── README.md              pack format and rules
 │   ├── clearops.json          a real company, researched with sources
-│   └── parentsquare.json      a real PE-backed company, researched with sources
+│   ├── parentsquare.json      a real PE-backed company, researched with sources
+│   └── autire.json            Serent's EBP audit software company: 60 sources and the Private Company Primer
 ├── scripts/
 │   ├── doctor.sh              environment checks
 │   └── export-seed.mjs        writes db/seed.json from the UI fixtures
@@ -407,4 +441,4 @@ More in [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
 ## License
 
-Apache 2.0. See [LICENSE](LICENSE). Fictional demo data included; ClearOps information is from the public sources linked in [packs/clearops.json](packs/clearops.json).
+Apache 2.0. See [LICENSE](LICENSE). Fictional demo data included; ClearOps, ParentSquare and Autire information is from the public sources linked in their packs ([clearops.json](packs/clearops.json), [parentsquare.json](packs/parentsquare.json), [autire.json](packs/autire.json)).

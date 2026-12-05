@@ -1,0 +1,17 @@
+# secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+
+# web/dist/index.html is committed on purpose: it is the no-install offline demo.
+# `make build` regenerates it from web/src.
+
+# macOS
+.DS_Store

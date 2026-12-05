@@ -24,7 +24,7 @@ from .db import ROOT, connect
 
 STAGES = ["Identified", "Initial Screen", "Qualified", "Diligence", "Partner Review", "IC", "Closed / Passed"]
 
-app = FastAPI(title="Conviction AI API", version="1.0.0",
+app = FastAPI(title="Conviction AI API", version="2.0.0",
               description="Salesforce-shaped data model on Postgres. Synthetic demo data. "
                           "Financial math is deterministic (app/engine.py).")
 
@@ -286,6 +286,34 @@ def exit_readiness(slug: str):
                                  LEFT JOIN account i ON i.id = rp.investor_account_id WHERE f.account_id = %s
                                  GROUP BY f.id ORDER BY f.quarter""", (a["id"],)).fetchall()
     return {"account": a["name"], "slug": a["slug"], "rounds": rounds, **engine.exit_readiness(claims)}
+
+
+@app.get("/api/accounts/{slug}/ai-landscape")
+def ai_landscape(slug: str):
+    """AI the company uses, competitors' AI, and recommended AI growth options ranked by engine.rank_ai_opportunities."""
+    with connect() as conn:
+        a = account_or_404(conn, slug)
+        rows = conn.execute("SELECT * FROM ai_signal__c WHERE account_id = %s ORDER BY sort_order", (a["id"],)).fetchall()
+    pick = lambda k: [{x: r[x] for x in ("id", "title", "detail", "company", "users", "rationale", "stage", "status", "impact", "effort", "sources")}
+                      for r in rows if r["kind"] == k]
+    return {"account": a["name"], "in_use": pick("in_use"), "competitors": pick("competitor"),
+            "opportunities": engine.rank_ai_opportunities(pick("opportunity"))}
+
+
+@app.get("/api/accounts/{slug}/primer")
+def primer(slug: str):
+    """Private Company Primer: the researched inputs (each with its source) plus every derived number from engine.primer_computed."""
+    with connect() as conn:
+        a = account_or_404(conn, slug)
+        row = conn.execute("SELECT as_of, data, sources FROM primer__c WHERE account_id = %s", (a["id"],)).fetchone()
+        if not row:
+            raise HTTPException(404, f"No primer recorded for {slug}")
+        evidence = conn.execute("SELECT status, count(*) AS n FROM evidence_claim__c WHERE account_id = %s GROUP BY status",
+                                (a["id"],)).fetchall()
+    return {"account": a["name"], "slug": a["slug"], "website": a["website"], "as_of": str(row["as_of"]),
+            "primer": row["data"], "sources": row["sources"],
+            "computed": engine.primer_computed(row["data"], a["founded_year"]),
+            "evidence": {r["status"]: r["n"] for r in evidence}}
 
 
 @app.get("/api/accounts/{slug}/claims")

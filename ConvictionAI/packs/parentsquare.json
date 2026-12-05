@@ -163,6 +163,40 @@
       "url": "https://www.serentcapital.com/",
       "retrieved": "2026-11-01",
       "kind": "company"
+    },
+    {
+      "id": "s19",
+      "publisher": "K-12 Dive (ParentSquare press release)",
+      "title": "ParentSquare Launches ParentSquare Intelligence, Embedding AI and Data Intelligence Layer Across the School-Home Engagement Platform",
+      "url": "https://www.k12dive.com/press-release/20260305-parentsquare-launches-parentsquare-intelligence-embedding-ai-and-data-inte-1/",
+      "published": "2026-03-05",
+      "retrieved": "2026-11-01",
+      "kind": "company"
+    },
+    {
+      "id": "s20",
+      "publisher": "EdCircuit (ParentSquare press release)",
+      "title": "ParentSquare Expands ParentSquare Intelligence for Back to School with AI Assistant for School Websites and AI Conversation Starters",
+      "url": "https://edcircuit.com/press_releases/parentsquare-expands-parentsquare-intelligence-for-back-to-school-with-ai-assistant-for-school-websites-and-ai-conversation-starters/",
+      "published": "2026-08-28",
+      "retrieved": "2026-11-01",
+      "kind": "company"
+    },
+    {
+      "id": "s21",
+      "publisher": "ParentSquare",
+      "title": "ParentSquare Intelligence (product page)",
+      "url": "https://www.parentsquare.com/platform/parentsquare-intelligence/",
+      "retrieved": "2026-11-01",
+      "kind": "company"
+    },
+    {
+      "id": "s22",
+      "publisher": "EdTech Innovation Hub",
+      "title": "SchoolStatus launches early warning system that can detect at-risk students before absenteeism begins",
+      "url": "https://www.edtechinnovationhub.com/news/schoolstatus-launches-early-warning-system-that-can-detect-at-risk-students-before-absenteeism-begins",
+      "retrieved": "2026-11-01",
+      "kind": "press"
     }
   ],
   "account": {
@@ -737,5 +771,190 @@
       ],
       "unknowns": []
     }
-  ]
+  ],
+  "ai_landscape": {
+    "in_use": [
+      {
+        "id": "ps-ai-assistant",
+        "name": "AI Assistant for Smart Sites",
+        "detail": "Answers family, staff and community questions from the district's own website content, in 190+ languages, with analytics on what people ask",
+        "stage": "live",
+        "status": "company",
+        "source": "s20"
+      },
+      {
+        "id": "ps-ai-starters",
+        "name": "Conversation Starters",
+        "detail": "Generates open-ended questions for families from a teacher's post; teachers review and edit before publishing",
+        "stage": "live",
+        "status": "company",
+        "source": "s20"
+      },
+      {
+        "id": "ps-ai-rewrite",
+        "name": "AI Rewrite and message drafting",
+        "detail": "Rewrites and drafts staff messages in the composer",
+        "stage": "live",
+        "status": "company",
+        "source": "s21"
+      },
+      {
+        "id": "ps-ai-moderation",
+        "name": "AI moderation",
+        "detail": "Detects and blocks inappropriate language before it reaches users",
+        "stage": "live",
+        "status": "company",
+        "source": "s21"
+      },
+      {
+        "id": "ps-ai-alttext",
+        "name": "AI Alt Text",
+        "detail": "Writes image descriptions for accessibility",
+        "stage": "live",
+        "status": "company",
+        "source": "s21"
+      },
+      {
+        "id": "ps-ai-contactability",
+        "name": "Contactability Benchmark",
+        "detail": "Compares a district's verified reach with similar districts and flags contact-data gaps",
+        "stage": "live",
+        "status": "company",
+        "source": "s19"
+      },
+      {
+        "id": "ps-ai-absence",
+        "name": "Early indicators of chronic absenteeism and automated attendance workflows",
+        "detail": "Announced as coming; no date given",
+        "stage": "planned",
+        "status": "company",
+        "source": "s19"
+      },
+      {
+        "id": "ps-ai-planned",
+        "name": "Post creation, payments insights, harmful-message prevention, account security",
+        "detail": "Listed as coming soon",
+        "stage": "planned",
+        "status": "company",
+        "source": "s21"
+      },
+      {
+        "id": "ps-ai-governance",
+        "name": "AI governance",
+        "detail": "District owns its data; no personally identifiable information used to train models; staff stay in control of what is sent",
+        "stage": "live",
+        "status": "company",
+        "source": "s21"
+      }
+    ],
+    "competitors": [
+      {
+        "id": "ps-comp-schoolstatus",
+        "company": "SchoolStatus",
+        "name": "SchoolStatus Attend",
+        "detail": "Predictive early warning for chronic absence from the first 60 days of attendance, with automated outreach translated into 130+ languages (described as predictive analytics, not labelled AI)",
+        "stage": "live",
+        "status": "third",
+        "source": "s22"
+      },
+      {
+        "id": "ps-comp-onflo",
+        "company": "Onflo (formerly K12 Insight)",
+        "name": "AI-powered service operations",
+        "detail": "Support desk, process flows, messaging, phone systems and automated tasks for districts",
+        "stage": "live",
+        "status": "company",
+        "source": "s16"
+      },
+      {
+        "id": "ps-comp-others",
+        "company": "Edlio, Apptegy, Bloomz",
+        "name": "No AI features found",
+        "detail": "None in the sources reviewed; check their current product pages",
+        "stage": "unknown",
+        "status": "missing"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "ps-opp-absence",
+        "title": "Chronic-absence early warning with automated family nudges",
+        "users": "Attendance teams and families",
+        "what": "Flag students at risk from early attendance patterns and send personalised, translated nudges before absences pile up",
+        "why": "It's on ParentSquare's roadmap with no date (s19) while SchoolStatus already ships it (s22). ParentSquare already holds attendance records and the family channel, so it can close the gap fastest.",
+        "impact": 5,
+        "effort": 3,
+        "sources": [
+          "s19",
+          "s22"
+        ]
+      },
+      {
+        "id": "ps-opp-appassistant",
+        "title": "Bring the AI Assistant into the family app, with hand-off to staff",
+        "users": "Families and front-office staff",
+        "what": "Let families ask the assistant inside the ParentSquare app, in their language, and route anything it can't answer to the right staff member",
+        "why": "The assistant is live on websites only (s20). Families already live in the app, and Onflo's AI service desk (s16) shows districts pay for answering questions coming in.",
+        "impact": 4,
+        "effort": 2,
+        "sources": [
+          "s20",
+          "s16"
+        ]
+      },
+      {
+        "id": "ps-opp-postcopilot",
+        "title": "Post-creation copilot for teachers, rolled out to Remind users",
+        "users": "Teachers",
+        "what": "Turn a few notes into a finished, translated post with suggested images and conversation starters",
+        "why": "AI Rewrite is live and post creation is coming (s21). Remind reaches about 60% of US teachers (s2), so the same copilot can lift adoption across both user bases.",
+        "impact": 4,
+        "effort": 2,
+        "sources": [
+          "s21",
+          "s2"
+        ]
+      },
+      {
+        "id": "ps-opp-supercopilot",
+        "title": "Plain-language insights for superintendents",
+        "users": "District leaders",
+        "what": "Ask questions such as 'which schools can't reach 5% of families?' over engagement, attendance and contactability data",
+        "why": "Engagement insights and the Contactability Benchmark are live (s19, s21); a question box makes them usable by leaders who don't open dashboards.",
+        "impact": 3,
+        "effort": 2,
+        "sources": [
+          "s19",
+          "s21"
+        ]
+      },
+      {
+        "id": "ps-opp-safety",
+        "title": "Harmful-message prevention and account security monitoring",
+        "users": "District IT and leaders",
+        "what": "Screen messages before they reach families and flag risky accounts",
+        "why": "Both are listed as coming (s21). Trust is a precondition for K-12 buyers, so this protects renewals more than it wins new districts.",
+        "impact": 3,
+        "effort": 2,
+        "sources": [
+          "s21"
+        ]
+      },
+      {
+        "id": "ps-opp-payments",
+        "title": "Payments insights: failed payments and fee follow-up",
+        "users": "School business offices",
+        "what": "Spot failed or overdue payments and send the right reminder automatically",
+        "why": "Payments insights are coming (s21) and payment activity is already analysed (s19). KEV Group, Serent's former payments company, shows the demand (s17).",
+        "impact": 3,
+        "effort": 3,
+        "sources": [
+          "s21",
+          "s19",
+          "s17"
+        ]
+      }
+    ],
+    "guardrails": "Keep AI adult-facing: the founder has said she is less certain about children using AI themselves (s3). Keep the stated rules: district-owned data, no PII in training, staff review before anything is sent (s21)."
+  }
 }

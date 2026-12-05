@@ -91,6 +91,7 @@ erDiagram
   content_document ||--o{ customer_arr__c : "rows from"
   account ||--o{ customer_arr__c : "customer ARR"
   account ||--o{ addon_target__c : "platform considers"
+  account ||--o{ ai_signal__c : "AI landscape"
   account ||--o{ addon_target__c : "is candidate"
 
   account {
@@ -281,6 +282,18 @@ Re-importing a pack deletes the company's previous opportunity and account (casc
 ## Value creation
 
 Two sponsor screens reuse the evidence model. The **Add-on Screener** ranks `addon_target__c` rows for a platform account: `engine.rank_addons` takes the five 1–5 analyst scores and the user's weights (normalised) and returns a 0–100 score; unavailable candidates are listed unscored. **Exit Readiness** (`engine.exit_readiness`) maps 13 buyer-diligence items to claim-id patterns, takes the strongest matching claim's credit (verified 1.0 … missing 0) and weights it, so the score changes only when evidence does. Both functions exist in Python and JavaScript and are tested against the same expected numbers, so the offline file and the API agree. Candidates are `PE Target` accounts whose facts are evidence claims; they have no critical claims, so they stay out of the Company 360 picker.
+
+## AI landscape
+
+`ai_signal__c` holds three kinds of rows per company: `in_use` and `competitor` rows are facts and must cite a source; `opportunity` rows are always `inferred`, carry 1–5 impact and effort scores, and must list the sources their reasoning rests on (the validator rejects a recommendation with none). `engine.rank_ai_opportunities` (and `rankAiOpportunities` in the browser) orders them by 2 × impact − effort and assigns a quadrant: quick win (impact ≥ 4, effort ≤ 2), big bet (impact ≥ 4, effort ≥ 3), fill-in, later.
+
+## Private Company Primer
+
+`primer__c` stores a pack's `primer` section and its sources as JSONB, one row per company. `GET /api/accounts/{slug}/primer` returns those inputs with `engine.primer_computed(...)`: market sizing (plans × fee, plans × software price, a downside case net of the DOL participant-count change, auditor hours), comps median, mean and range, transaction multiples (approximate when the disclosed figures are floors), disclosed venture funding in a 3-year window with undisclosed rounds counted separately, review-count-weighted ratings (a company with no reviews stays `None`), and the AI readiness classification (0–2 per signal; Leading ≥ 75%, Developing ≥ 40%). Offline, `web/src/primer.jsx` imports the same pack and calls `primerComputed` in `engine.js`. Tests in both languages lock the same numbers.
+
+```
+research → packs/autire.json → validate_primer → primer__c (Postgres) → engine.primer_computed → Primer screen → Print / Save as PDF
+```
 
 ## Security model
 
