@@ -161,3 +161,114 @@ def exit_readiness(claims: List[dict]) -> dict:
     plan = sorted([i for i in items if i["level"] != "ready"], key=lambda i: (-i["weight"], i["credit"], i["label"]))
     return {"score": got / total * 100, "items": items, "plan": plan,
             "counts": {lv: sum(i["level"] == lv for i in items) for lv in ("ready", "partial", "gap")}}
+
+
+# ---------- AI landscape: place recommended AI opportunities on impact x effort ----------
+def ai_quadrant(impact: int, effort: int) -> str:
+    """Quick win: high impact, low effort. Big bet: high impact, high effort. Fill-in: lower impact, low effort. Later: the rest."""
+    if impact >= 4:
+        return "quick_win" if effort <= 2 else "big_bet"
+    return "fill_in" if effort <= 2 else "later"
+
+
+def rank_ai_opportunities(opps: List[dict]) -> List[dict]:
+    """Priority = 2 x impact - effort (impact counts double); ties by title. Adds quadrant and rank."""
+    out = [dict(o, priority=2 * o["impact"] - o["effort"], quadrant=ai_quadrant(o["impact"], o["effort"])) for o in opps]
+    out.sort(key=lambda o: (-o["priority"], o["title"]))
+    for i, o in enumerate(out, start=1):
+        o["rank"] = i
+    return out
+
+
+# ---------- Private Company Primer (v2.0): every derived number, from sourced inputs ----------
+# Mirrors web/src/engine.js (primerComputed). The pack stores only researched inputs with sources;
+# these functions do the arithmetic so an LLM never computes a figure. Tests lock both sides to the same numbers.
+
+def primer_market(inp: dict) -> dict:
+    """inp: {name: {value, ...}} from primer.market.inputs. Returns estimates with the formula behind each."""
+    v = {k: x["value"] for k, x in inp.items()}
+    audits = v["audits_per_year"]
+    after = max(audits - v["plans_removed_by_rule"], 0)
+    return {
+        "fee_pool_low": audits * v["fee_low"], "fee_pool_high": audits * v["fee_high"],
+        "software_tam": audits * v["software_price_per_plan"],
+        "audits_after_rule": after, "software_tam_after_rule": after * v["software_price_per_plan"],
+        "hours_low": audits * v["hours_low"], "hours_high": audits * v["hours_high"],
+        "formulas": {
+            "fee_pool": "plans audited per year × typical audit fee (low and high)",
+            "software_tam": "plans audited per year × published software price per plan",
+            "software_tam_after_rule": "(plans audited − plans DOL expects to drop out) × software price per plan; "
+                                       "a downside case in case the plan count predates the rule change",
+            "hours": "plans audited per year × auditor hours per audit (low and high)",
+        },
+    }
+
+
+def primer_comps(comps: List[dict]) -> dict:
+    """Median, mean and range of stated LTM EV/Revenue multiples."""
+    xs = sorted(c["ev_rev"] for c in comps)
+    n = len(xs)
+    if n == 0:
+        return {"n": 0, "median": None, "mean": None, "low": None, "high": None}
+    median = xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+    return {"n": n, "median": median, "mean": sum(xs) / n, "low": xs[0], "high": xs[-1]}
+
+
+def primer_transactions(txs: List[dict]) -> List[dict]:
+    """EV / revenue where both are disclosed. 'floor' figures ("over $3B") give an approximate multiple."""
+    out = []
+    for t in txs:
+        m = t["ev_m"] / t["revenue_m"] if t.get("ev_m") and t.get("revenue_m") else None
+        out.append(dict(t, multiple=m, approximate=t.get("precision") == "floor"))
+    return out
+
+
+def primer_funding(competitors: List[dict], since: str, target_founded: Optional[int] = None) -> dict:
+    """Venture money raised by competitors since `since` (ISO date). Undisclosed rounds are counted, never guessed."""
+    window = [c for c in competitors if c.get("funding_date") and c["funding_date"] >= since]
+    disclosed = [c for c in window if c.get("funding_usd_m") is not None]
+    founded = sorted([c["founded"] for c in competitors if c.get("founded")] + ([target_founded] if target_founded else []))
+    return {"since": since, "disclosed_usd_m": sum(c["funding_usd_m"] for c in disclosed),
+            "disclosed_rounds": [{"name": c["name"], "usd_m": c["funding_usd_m"], "date": c["funding_date"]} for c in disclosed],
+            "undisclosed_rounds": [{"name": c["name"], "date": c["funding_date"]} for c in window if c.get("funding_usd_m") is None],
+            "founded_years": founded, "founded_since_2017": sum(1 for y in founded if y >= 2017)}
+
+
+def primer_reviews(entries: List[dict]) -> List[dict]:
+    """Review-count-weighted rating across G2 and Capterra. A company with no profile stays None (never 0)."""
+    out = []
+    for e in entries:
+        sites = [s for s in (e.get("g2"), e.get("capterra")) if s]
+        total = sum(s["count"] for s in sites)
+        weighted = sum(s["rating"] * s["count"] for s in sites) / total if total else None
+        out.append({"name": e["name"], "reviews": total, "weighted_rating": weighted})
+    return sorted(out, key=lambda r: (r["weighted_rating"] is None, -(r["weighted_rating"] or 0), r["name"]))
+
+
+READINESS_PILLARS = ("product", "tech", "org")
+
+
+def ai_readiness(signals: List[dict]) -> dict:
+    """Each signal scores 0-2. Leading >= 75% of max, Developing >= 40%, else Lagging. Missing evidence scores 0."""
+    pillars = {}
+    for p in READINESS_PILLARS:
+        s = [x for x in signals if x["pillar"] == p]
+        got, mx = sum(x["score"] for x in s), 2 * len(s)
+        pillars[p] = {"score": got, "max": mx, "pct": got / mx if mx else None}
+    got, mx = sum(x["score"] for x in signals), 2 * len(signals)
+    pct = got / mx if mx else 0.0
+    label = "Leading" if pct >= 0.75 else "Developing" if pct >= 0.40 else "Lagging"
+    known = sum(1 for x in signals if x["status"] != "missing")
+    return {"score": got, "max": mx, "pct": pct, "label": label, "pillars": pillars,
+            "coverage": known / len(signals) if signals else 0.0}
+
+
+def primer_computed(primer: dict, founded: Optional[int] = None) -> dict:
+    return {
+        "market": primer_market(primer["market"]["inputs"]),
+        "comps": primer_comps(primer.get("comps", [])),
+        "transactions": primer_transactions(primer.get("transactions", [])),
+        "funding": primer_funding(primer.get("competitors", []), primer.get("funding_window_start", "1900-01-01"), founded),
+        "reviews": primer_reviews([primer["reviews"]["target"]] + primer["reviews"].get("competitors", [])),
+        "readiness": ai_readiness(primer["ai_readiness"]["signals"]),
+    }

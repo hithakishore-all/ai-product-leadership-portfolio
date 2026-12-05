@@ -95,3 +95,42 @@ test("exit readiness from ParentSquare's public evidence is 17%", () => {
   assert.deepEqual(r.counts, { ready: 2, partial: 4, gap: 7 });
   assert.deepEqual(r.plan.slice(0, 3).map((i) => i.key), ["arr", "qoe", "ebitda"]);
 });
+
+test("AI opportunities: priority 2×impact − effort, quadrants, same order as the server", () => {
+  const r = E.rankAiOpportunities(PS.ai_landscape.opportunities);
+  assert.deepEqual(r.map((o) => [o.id, o.priority, o.quadrant]), [
+    ["ps-opp-absence", 7, "big_bet"], ["ps-opp-appassistant", 6, "quick_win"], ["ps-opp-postcopilot", 6, "quick_win"],
+    ["ps-opp-safety", 4, "fill_in"], ["ps-opp-supercopilot", 4, "fill_in"], ["ps-opp-payments", 3, "later"]]);
+  assert.equal(E.aiQuadrant(5, 1), "quick_win"); assert.equal(E.aiQuadrant(2, 5), "later");
+});
+
+// ---------- Private Company Primer (same numbers as backend/tests/test_primer.py) ----------
+import AU from "../../packs/autire.json" with { type: "json" };
+
+test("primer: market sizing from sourced inputs", () => {
+  const m = E.primerMarket(AU.primer.market.inputs);
+  assert.equal(m.fee_pool_low, 694904000); assert.equal(m.fee_pool_high, 1737260000);
+  assert.equal(m.software_tam, 65147250);
+  assert.equal(m.audits_after_rule, 67363); assert.equal(m.software_tam_after_rule, 50522250);
+  assert.equal(m.hours_low, 3474520); assert.equal(m.hours_high, 6949040);
+});
+
+test("primer: comps, transactions, funding", () => {
+  const c = E.primerComps(AU.primer.comps);
+  assert.equal(c.median, 3.6); near(c.mean, 4.15); assert.equal(c.low, 2.3); assert.equal(c.high, 6.5);
+  const t = Object.fromEntries(E.primerTransactions(AU.primer.transactions).map((x) => [x.id, x]));
+  assert.equal(t["t-safesend"].multiple, 10); assert.equal(t["t-auditboard"].multiple, 15); assert.equal(t["t-auditboard"].approximate, true);
+  assert.equal(t["t-autire"].multiple, null);
+  const f = E.primerFunding(AU.primer.competitors, AU.primer.funding_window_start, 2017);
+  assert.equal(f.disclosed_usd_m, 175); assert.deepEqual(f.undisclosed_rounds.map((r) => r.name), ["AuditMiner"]);
+  assert.deepEqual(f.founded_years, [2017, 2017, 2019, 2020]); assert.equal(f.founded_since_2017, 4);
+});
+
+test("primer: weighted reviews, missing stays missing; AI readiness", () => {
+  const r = E.primerReviews([AU.primer.reviews.target, ...AU.primer.reviews.competitors]);
+  assert.deepEqual(r.map((x) => x.name), ["DataSnipper", "Fieldguide", "Caseware", "Autire"]);
+  near(r[0].weighted_rating, 4.7626, 1e-4); near(r[2].weighted_rating, 4.1698, 1e-4); assert.equal(r[3].weighted_rating, null);
+  const a = E.aiReadiness(AU.primer.ai_readiness.signals);
+  assert.equal(a.score, 12); assert.equal(a.max, 20); assert.equal(a.label, "Developing"); near(a.coverage, 0.9);
+  assert.deepEqual(Object.fromEntries(Object.entries(a.pillars).map(([k, v]) => [k, [v.score, v.max]])), { product: [4, 6], tech: [4, 6], org: [4, 8] });
+});

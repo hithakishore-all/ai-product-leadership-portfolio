@@ -3,6 +3,7 @@ import * as E from "./engine.js";
 import { claimsFor, helioMetrics, coverage } from "./model.js";
 import { api } from "./api.js";
 import { Tag, Num, Field, Bar, fmtM, pct, mult } from "./ui.jsx";
+import { AiLandscape } from "./ailandscape.jsx";
 const { useState, useEffect } = React;
 
 export const SAMPLE_CSV = "customer,opening_arr,ending_arr\n" + COHORT_ROWS.map((r) => `${r.customer},${r.opening},${r.ending}`).join("\n");
@@ -529,7 +530,7 @@ function ResearchedCompany({ st, set, go, toast, conn }) {
 
       <div className="panel">
         <div className="panel-head">
-          <div className="tabs" role="tablist">{[["evidence", "Evidence board"], ["people", "Founders · funding"]].map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>)}</div>
+          <div className="tabs" role="tablist">{[["evidence", "Evidence board"], ["people", "Founders · funding"], ["ai", "AI landscape"]].map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>)}</div>
           <span className="small muted">{claims.length} claims · {missing.length} missing · {disputed.length} disputed</span>
         </div>
         {tab === "evidence" && (
@@ -539,6 +540,7 @@ function ResearchedCompany({ st, set, go, toast, conn }) {
               <tr key={c.id}><td>{c.name}{c.is_critical && <span className="muted small"> · critical</span>}</td><td className="num">{c.value_text}</td><td><Tag s={c.status} /></td><td><SourceCell c={c} /></td></tr>))}</tbody>
           </table></div>
         )}
+        {tab === "ai" && <AiLandscape slug={slug} name={a.name} />}
         {tab === "people" && (
           <div className="grid g2">
             <div className="stack"><span className="eyebrow">Founders and leadership</span>

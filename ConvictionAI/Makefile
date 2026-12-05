@@ -32,7 +32,7 @@ build:
 	cd web && npm run build
 
 run: build
-	$(PY) -m uvicorn app.main:app --app-dir backend --reload --port 8000
+	$(PY) -m uvicorn app.main:app --app-dir backend --reload --port 8000 --host 0.0.0.0
 
 test:
 	$(PY) -m pytest -q

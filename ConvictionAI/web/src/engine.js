@@ -156,3 +156,94 @@ export function exitReadiness(claims) {
   const counts = { ready: 0, partial: 0, gap: 0 }; items.forEach((i) => counts[i.level]++);
   return { score: (got / total) * 100, items, plan, counts };
 }
+
+// ---------- AI landscape: place recommended AI opportunities on impact x effort (mirrors engine.py) ----------
+export function aiQuadrant(impact, effort) {
+  if (impact >= 4) return effort <= 2 ? "quick_win" : "big_bet";
+  return effort <= 2 ? "fill_in" : "later";
+}
+
+export function rankAiOpportunities(opps) {
+  const out = opps.map((o) => ({ ...o, priority: 2 * o.impact - o.effort, quadrant: aiQuadrant(o.impact, o.effort) }));
+  out.sort((a, b) => b.priority - a.priority || (a.title < b.title ? -1 : a.title > b.title ? 1 : 0));
+  out.forEach((o, i) => { o.rank = i + 1; });
+  return out;
+}
+
+// ---------- Private Company Primer (v2.0): every derived number, from sourced inputs (mirrors engine.py) ----------
+export function primerMarket(inp) {
+  const v = Object.fromEntries(Object.entries(inp).map(([k, x]) => [k, x.value]));
+  const audits = v.audits_per_year;
+  const after = Math.max(audits - v.plans_removed_by_rule, 0);
+  return {
+    fee_pool_low: audits * v.fee_low, fee_pool_high: audits * v.fee_high,
+    software_tam: audits * v.software_price_per_plan,
+    audits_after_rule: after, software_tam_after_rule: after * v.software_price_per_plan,
+    hours_low: audits * v.hours_low, hours_high: audits * v.hours_high,
+    formulas: {
+      fee_pool: "plans audited per year × typical audit fee (low and high)",
+      software_tam: "plans audited per year × published software price per plan",
+      software_tam_after_rule: "(plans audited − plans DOL expects to drop out) × software price per plan; a downside case in case the plan count predates the rule change",
+      hours: "plans audited per year × auditor hours per audit (low and high)",
+    },
+  };
+}
+
+export function primerComps(comps) {
+  const xs = comps.map((c) => c.ev_rev).sort((a, b) => a - b);
+  const n = xs.length;
+  if (!n) return { n: 0, median: null, mean: null, low: null, high: null };
+  const median = n % 2 ? xs[(n - 1) / 2] : (xs[n / 2 - 1] + xs[n / 2]) / 2;
+  return { n, median, mean: xs.reduce((a, b) => a + b, 0) / n, low: xs[0], high: xs[n - 1] };
+}
+
+export function primerTransactions(txs) {
+  return txs.map((t) => ({ ...t, multiple: t.ev_m && t.revenue_m ? t.ev_m / t.revenue_m : null, approximate: t.precision === "floor" }));
+}
+
+export function primerFunding(competitors, since, targetFounded = null) {
+  const window = competitors.filter((c) => c.funding_date && c.funding_date >= since);
+  const disclosed = window.filter((c) => c.funding_usd_m != null);
+  const founded = [...competitors.filter((c) => c.founded).map((c) => c.founded), ...(targetFounded ? [targetFounded] : [])].sort((a, b) => a - b);
+  return {
+    since, disclosed_usd_m: disclosed.reduce((s, c) => s + c.funding_usd_m, 0),
+    disclosed_rounds: disclosed.map((c) => ({ name: c.name, usd_m: c.funding_usd_m, date: c.funding_date })),
+    undisclosed_rounds: window.filter((c) => c.funding_usd_m == null).map((c) => ({ name: c.name, date: c.funding_date })),
+    founded_years: founded, founded_since_2017: founded.filter((y) => y >= 2017).length,
+  };
+}
+
+export function primerReviews(entries) {
+  const out = entries.map((e) => {
+    const sites = [e.g2, e.capterra].filter(Boolean);
+    const total = sites.reduce((s, x) => s + x.count, 0);
+    return { name: e.name, reviews: total, weighted_rating: total ? sites.reduce((s, x) => s + x.rating * x.count, 0) / total : null };
+  });
+  return out.sort((a, b) => (a.weighted_rating == null) - (b.weighted_rating == null) || (b.weighted_rating || 0) - (a.weighted_rating || 0) || (a.name < b.name ? -1 : 1));
+}
+
+export const READINESS_PILLARS = ["product", "tech", "org"];
+export function aiReadiness(signals) {
+  const pillars = {};
+  READINESS_PILLARS.forEach((p) => {
+    const s = signals.filter((x) => x.pillar === p);
+    const got = s.reduce((a, x) => a + x.score, 0), max = 2 * s.length;
+    pillars[p] = { score: got, max, pct: max ? got / max : null };
+  });
+  const got = signals.reduce((a, x) => a + x.score, 0), max = 2 * signals.length;
+  const pct = max ? got / max : 0;
+  const label = pct >= 0.75 ? "Leading" : pct >= 0.4 ? "Developing" : "Lagging";
+  const known = signals.filter((x) => x.status !== "missing").length;
+  return { score: got, max, pct, label, pillars, coverage: signals.length ? known / signals.length : 0 };
+}
+
+export function primerComputed(primer, founded = null) {
+  return {
+    market: primerMarket(primer.market.inputs),
+    comps: primerComps(primer.comps || []),
+    transactions: primerTransactions(primer.transactions || []),
+    funding: primerFunding(primer.competitors || [], primer.funding_window_start || "1900-01-01", founded),
+    reviews: primerReviews([primer.reviews.target, ...(primer.reviews.competitors || [])]),
+    readiness: aiReadiness(primer.ai_readiness.signals),
+  };
+}

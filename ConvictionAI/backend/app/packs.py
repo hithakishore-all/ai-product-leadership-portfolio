@@ -85,9 +85,119 @@ def validate(pack: dict, segment_ids=None) -> List[str]:
                 p.append(f"Add-on target {tid}: fact '{f.get('name')}' needs a status other than missing (list gaps in 'unknowns').")
             if f.get("status") not in ("assumption",) and f.get("source") not in sources:
                 p.append(f"Add-on target {tid}: fact '{f.get('name')}' needs a source id from 'sources'.")
+    ai = pack.get("ai_landscape") or {}
+    for kind in ("in_use", "competitors"):
+        for x in ai.get(kind, []):
+            if not x.get("id") or not x.get("name"):
+                p.append(f"ai_landscape.{kind}: every entry needs id and name.")
+            if x.get("status") not in STATUSES:
+                p.append(f"ai_landscape {x.get('id', '?')}: status must be one of {sorted(STATUSES)}.")
+            if x.get("status") not in ("missing", "assumption") and x.get("source") not in sources:
+                p.append(f"ai_landscape {x.get('id', '?')}: needs a source id from 'sources'.")
+    for x in ai.get("opportunities", []):
+        oid = x.get("id", "?")
+        for k in ("id", "title", "users", "why"):
+            if not x.get(k):
+                p.append(f"AI opportunity {oid} needs '{k}'.")
+        for k in ("impact", "effort"):
+            if not isinstance(x.get(k), int) or not 1 <= x[k] <= 5:
+                p.append(f"AI opportunity {oid}: {k} must be a whole number from 1 to 5.")
+        if not x.get("sources") or any(s not in sources for s in x["sources"]):
+            p.append(f"AI opportunity {oid}: 'sources' must list source ids that back the reasoning.")
+    if pack.get("primer") is not None:
+        p.extend(validate_primer(pack["primer"], sources))
     o = pack.get("opportunity")
     if o and o.get("stage_name") not in STAGES:
         p.append(f"opportunity.stage_name must be one of {sorted(STAGES)}.")
+    return p
+
+
+PRIMER_INPUTS = ("audits_per_year", "fee_low", "fee_high", "software_price_per_plan", "plans_removed_by_rule", "hours_low", "hours_high")
+PILLARS = {"product", "tech", "org"}
+
+
+def validate_primer(pr: dict, sources: dict) -> List[str]:
+    """The Private Company Primer rules: every number and claim cites a source the pack lists;
+    estimates are never stored (the engine computes them from these inputs); unknowns stay Missing."""
+    p = []
+    ok = lambda sid: sid in sources
+    many = lambda ids: bool(ids) and all(ok(s) for s in ids)
+    if not pr.get("as_of"):
+        p.append("primer.as_of is required.")
+    for item in pr.get("overview", []):
+        if item.get("status") == "missing":
+            if item.get("value") not in (None, ""):
+                p.append(f"Primer overview '{item.get('label')}': a missing item cannot have a value.")
+        elif not ok(item.get("source")):
+            p.append(f"Primer overview '{item.get('label')}' needs a source id from 'sources'.")
+    inputs = (pr.get("market") or {}).get("inputs") or {}
+    for k in PRIMER_INPUTS:
+        x = inputs.get(k)
+        if not x:
+            p.append(f"primer.market.inputs.{k} is required (the market estimate is computed from it)."); continue
+        if not isinstance(x.get("value"), (int, float)) or isinstance(x.get("value"), bool) or x["value"] < 0:
+            p.append(f"primer.market.inputs.{k}.value must be a non-negative number.")
+        if not ok(x.get("source")):
+            p.append(f"primer.market.inputs.{k} needs a source id from 'sources'.")
+    m = pr.get("market") or {}
+    for kind in ("growth", "structure"):
+        for x in m.get(kind, []):
+            if not ok(x.get("source")):
+                p.append(f"primer.market.{kind}: '{x.get('label') or x.get('year')}' needs a source id.")
+    for kind in ("tailwinds", "headwinds"):
+        for x in m.get(kind, []):
+            if not many(x.get("sources")):
+                p.append(f"primer.market.{kind}: '{x.get('title')}' needs sources from 'sources'.")
+    for c in pr.get("competitors", []):
+        if not c.get("id") or not c.get("name"):
+            p.append("Every primer competitor needs id and name.")
+        if not many(c.get("sources")):
+            p.append(f"Primer competitor {c.get('id', '?')} needs sources from 'sources'.")
+        if c.get("funding_usd_m") is not None and not isinstance(c["funding_usd_m"], (int, float)):
+            p.append(f"Primer competitor {c.get('id', '?')}: funding_usd_m must be a number or null (undisclosed).")
+    for c in pr.get("comps", []):
+        if not isinstance(c.get("ev_rev"), (int, float)) or c["ev_rev"] <= 0:
+            p.append(f"Comp {c.get('name', '?')}: ev_rev must be a positive number.")
+        if not ok(c.get("source")) or not c.get("as_of"):
+            p.append(f"Comp {c.get('name', '?')} needs a source id and an as_of date.")
+    for t in pr.get("transactions", []):
+        if not many(t.get("sources")):
+            p.append(f"Transaction {t.get('id', '?')} needs sources from 'sources'.")
+    rv = pr.get("reviews") or {}
+    if not rv.get("target") or not ok(rv["target"].get("source")):
+        p.append("primer.reviews.target needs a source id (a 'no reviews found' finding is still sourced).")
+    for e in [rv.get("target") or {}] + rv.get("competitors", []):
+        for site in ("g2", "capterra"):
+            s = e.get(site)
+            if s is None:
+                continue
+            if not isinstance(s.get("rating"), (int, float)) or not 0 <= s["rating"] <= 5 or not isinstance(s.get("count"), int):
+                p.append(f"Reviews {e.get('name', '?')} {site}: rating must be 0-5 and count a whole number.")
+            if not ok(s.get("source")):
+                p.append(f"Reviews {e.get('name', '?')} {site} needs a source id.")
+        for side in ("pros", "cons"):
+            for x in e.get(side, []):
+                if not ok(x.get("source")):
+                    p.append(f"Reviews {e.get('name', '?')} {side}: '{x.get('text')}' needs a source id.")
+    for x in (pr.get("ai_readiness") or {}).get("signals", []):
+        sid = x.get("id", "?")
+        if x.get("pillar") not in PILLARS:
+            p.append(f"AI readiness signal {sid}: pillar must be one of {sorted(PILLARS)}.")
+        if x.get("score") not in (0, 1, 2):
+            p.append(f"AI readiness signal {sid}: score must be 0, 1 or 2.")
+        if x.get("status") not in STATUSES:
+            p.append(f"AI readiness signal {sid}: status must be one of {sorted(STATUSES)}.")
+        if x.get("status") == "missing":
+            if x.get("score") not in (0, None):
+                p.append(f"AI readiness signal {sid}: missing evidence must score 0.")
+        elif not ok(x.get("source")):
+            p.append(f"AI readiness signal {sid} needs a source id.")
+    for kind in ("bull", "bear"):
+        for x in pr.get(kind, []):
+            if not many(x.get("sources")):
+                p.append(f"primer.{kind}: every point needs sources from 'sources'.")
+    if not 3 <= len(pr.get("questions", [])) <= 5:
+        p.append("primer.questions needs 3 to 5 questions for the deal team.")
     return p
 
 
@@ -164,8 +274,15 @@ def import_pack(conn, pack: dict, file_name: str = "pack.json") -> dict:
     for t in pack.get("addon_targets", []):
         import_addon(conn, acct, t, sources)
 
+    import_ai_landscape(conn, acct, pack.get("ai_landscape") or {}, sources)
+
+    if pack.get("primer"):
+        import json
+        conn.execute("INSERT INTO primer__c (account_id, as_of, data, sources) VALUES (%s, %s, %s, %s)",
+                     (acct, pack["primer"]["as_of"], json.dumps(pack["primer"]), json.dumps(pack.get("sources", []))))
+
     claims = pack.get("claims", [])
-    return {"addon_targets": len(pack.get("addon_targets", [])),
+    return {"addon_targets": len(pack.get("addon_targets", [])), "primer": bool(pack.get("primer")),
             "account": slug, "claims": len(claims), "sources": len(sources),
             "missing": sum(1 for c in claims if c["status"] == "missing"),
             "disputed": sum(1 for c in claims if c["status"] == "disputed"),
@@ -203,3 +320,29 @@ def import_addon(conn, platform_id: int, t: dict, sources: dict) -> None:
            VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
         (t["id"], platform_id, acct, t["adds"], t.get("ownership"), bool(t.get("available", True)), t.get("unavailable_reason"),
          *[sc.get(k) for k in ADDON_CRITERIA], json.dumps(t.get("rationale") or {})))
+
+
+def import_ai_landscape(conn, acct: int, ai: dict, sources: dict) -> None:
+    """AI in use, competitors' AI (both sourced) and recommended AI opportunities (always 'inferred')."""
+    import json
+    ref = lambda sid: {k: (sources.get(sid) or {}).get(k) for k in ("title", "url", "published", "publisher")}
+    order = 0
+    for kind, key in (("in_use", "in_use"), ("competitor", "competitors")):
+        for x in ai.get(key, []):
+            order += 1
+            conn.execute(
+                """INSERT INTO ai_signal__c (id, account_id, kind, title, detail, company, stage, status, sources, sort_order)
+                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                (x["id"], acct, kind, x["name"], x.get("detail"), x.get("company"), x.get("stage"), x["status"],
+                 json.dumps([ref(x["source"])] if x.get("source") in sources else []), order))
+    for x in ai.get("opportunities", []):
+        order += 1
+        conn.execute(
+            """INSERT INTO ai_signal__c (id, account_id, kind, title, detail, users, rationale, status, impact, effort, sources, sort_order)
+               VALUES (%s,%s,'opportunity',%s,%s,%s,%s,'inferred',%s,%s,%s,%s)""",
+            (x["id"], acct, x["title"], x.get("what"), x["users"], x["why"], x["impact"], x["effort"],
+             json.dumps([dict(ref(s), id=s) for s in x.get("sources", [])]), order))
+    if ai.get("guardrails"):
+        conn.execute("""INSERT INTO ai_signal__c (id, account_id, kind, title, detail, stage, status, sort_order)
+                        VALUES (%s,%s,'in_use','Guardrails to keep',%s,'live','inferred',%s)""",
+                     (f"{acct}-ai-guardrails", acct, ai["guardrails"], order + 1))

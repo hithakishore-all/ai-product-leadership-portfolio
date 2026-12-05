@@ -1,0 +1,1760 @@
+{
+  "pack_version": "1.0",
+  "generated_at": "2026-12-04",
+  "generated_by": "Conviction AI research workflow (web research + validator), reviewed by H. Kishore",
+  "is_synthetic": false,
+  "sources": [
+    {
+      "id": "s1",
+      "publisher": "Business Wire (Serent Capital release)",
+      "title": "Serent Capital Announces Investment in Autire, a Cloud-Based and AI-Powered Platform Supporting CPA Firms in Employee Benefit Plan Audits",
+      "url": "https://www.businesswire.com/news/home/20260303443096/en/Serent-Capital-Announces-Investment-in-Autire-a-Cloud-Based-and-AI-Powered-Platform-Supporting-CPA-Firms-in-Employee-Benefit-Plan-Audits",
+      "published": "2026-03-03",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s2",
+      "publisher": "Gibson Dunn",
+      "title": "Gibson Dunn Advised Serent Capital on Investment in Autire",
+      "url": "https://www.gibsondunn.com/gibson-dunn-advised-serent-capital-on-investment-in-autire/",
+      "published": "2026-03-05",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s3",
+      "publisher": "Dallas Innovates",
+      "title": "Addison-Based Autire Gets Investment From San Francisco's Serent Capital",
+      "url": "https://dallasinnovates.com/?p=285274",
+      "published": "2026-03",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s4",
+      "publisher": "Business Wire (PriceKubecka release)",
+      "title": "PriceKubecka Founder Brian Price Retires, Transitions to Full-Time CEO Role at Autire",
+      "url": "https://www.businesswire.com/news/home/20250311664167/en",
+      "published": "2025-03-11",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s5",
+      "publisher": "Accounting Today",
+      "title": "Author bio: Brian Price, CEO of Autire Technologies",
+      "url": "https://www.accountingtoday.com/author/brian-price",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s6",
+      "publisher": "PR Newswire (Autire release)",
+      "title": "Autire's Revolutionary EBP Audit Software Demonstrates Significant Time Savings for CPA Firms",
+      "url": "https://prnewswire.com/news-releases/autires-revolutionary-ebp-audit-software-demonstrates-significant-time-savings-for-cpa-firms-302134866.html",
+      "published": "2024-05-02",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s7",
+      "publisher": "CPAmerica",
+      "title": "CPAmerica announces Autire Technologies as a new Preferred Provider",
+      "url": "https://cpamerica.org/?p=2077",
+      "published": "2024-10-14",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s8",
+      "publisher": "Business Wire (Autire release)",
+      "title": "Autire Launches CPA Industry's First Audit Solution with Automated Risk Assessment, Transforming 401(k) Audit Compliance",
+      "url": "https://www.businesswire.com/news/home/20241203252352/en",
+      "published": "2024-12-03",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s9",
+      "publisher": "Business Wire (Autire release)",
+      "title": "Autire Named a 2025 Top New Product by Accounting Today",
+      "url": "https://www.businesswire.com/news/home/20250505950541/en/Autire-Named-a-2025-Top-New-Product-by-Accounting-Today",
+      "published": "2025-05-05",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s10",
+      "publisher": "Business Wire (Autire release)",
+      "title": "Autire Honored as 'Accounting Tech of the Year' at the US FinTech Awards 2024",
+      "url": "https://www.businesswire.com/news/home/20241119023516/en",
+      "published": "2024-11-19",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s11",
+      "publisher": "CB Insights",
+      "title": "Autire company profile",
+      "url": "https://www.cbinsights.com/company/autire",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s12",
+      "publisher": "Freedom251 (quoting autire.com, captured 28 Sep–4 Oct 2026)",
+      "title": "Autire app profile",
+      "url": "https://freedom251.com/apps/autire/",
+      "published": "2026-10-04",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s13",
+      "publisher": "TechYorker (quoting autire.com, Oct 2026)",
+      "title": "Autire product listing",
+      "url": "https://techyorker.com/products/autire/",
+      "published": "2026-10",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s14",
+      "publisher": "Caseware (Caseware, AICPA and CPA.com release)",
+      "title": "Caseware, AICPA and CPA.com Substantially Expand Scope of OnPoint EBP Audit Engagement Solution",
+      "url": "https://www.caseware.com/us/?p=3789",
+      "published": "2023-05-08",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s15",
+      "publisher": "Caseware",
+      "title": "OnPoint EBP product page",
+      "url": "https://caseware.com/us/?p=4129",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s16",
+      "publisher": "U.S. Department of Labor, EBSA",
+      "title": "Audit Quality Study (November 2023)",
+      "url": "https://www.dol.gov/sites/dolgov/files/ebsa/about-ebsa/our-activities/resource-center/publications/november-2023-audit-quality-study.pdf",
+      "published": "2023-11",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s17",
+      "publisher": "Journal of Accountancy",
+      "title": "DOL report points out deficiencies in employee benefit plan audits",
+      "url": "https://www.journalofaccountancy.com/news/2023/dec/dol-report-points-out-deficiencies-in-employee-benefit-plan-audits.html",
+      "published": "2023-12",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s18",
+      "publisher": "CBIZ",
+      "title": "Improving Oversight: DOL Report Highlights Deficiencies in Employee Benefit Plan Audits",
+      "url": "https://www.cbiz.com/insights/articles/article-details/improving-oversight-dol-report-highlights-deficiencies-in-employee-benefit-plan-audits",
+      "published": "2026-06-01",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s19",
+      "publisher": "BDO",
+      "title": "Plan Sponsor Alert: Changes to the 2023 Form 5500",
+      "url": "https://bdo.com/insights/assurance/plan-sponsor-alert-changes-to-the-2023-form-5500",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s20",
+      "publisher": "Lido (vendor blog)",
+      "title": "401(k) Audit Requirements: Who Needs One, What It Costs, and How to Prepare",
+      "url": "https://www.lido.app/blog/401k-audit-requirements",
+      "published": "2026-04-07",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s21",
+      "publisher": "Human Interest (press release)",
+      "title": "Human Interest announces Audit Relief for automated 401(k) audits",
+      "url": "https://humaninterest.com/pressroom/articles/human-interest-new-industry-standard-automated-401k-audits/",
+      "published": "2025",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s22",
+      "publisher": "BDO Digital Labs",
+      "title": "EBP Bot sales sheet",
+      "url": "https://bdo.com/getmedia/d6b7e0e6-79ea-4200-afab-4eea75d6eac6/BDOD-Labs-Single-Sales-Slide-EBP-Bot.pdf",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s23",
+      "publisher": "IRS (IR-2025-09)",
+      "title": "Treasury, IRS issue proposed regulations on new automatic enrollment requirement for 401(k) and 403(b) plans",
+      "url": "https://www.irs.gov/node/141906",
+      "published": "2025-01-10",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s24",
+      "publisher": "Journal of Accountancy",
+      "title": "The accounting graduate pipeline: Where do things stand?",
+      "url": "https://www.journalofaccountancy.com/news/2025/oct/the-accounting-graduate-pipeline-where-do-things-stand.html",
+      "published": "2025-10",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s25",
+      "publisher": "CFO.com",
+      "title": "New AICPA data signals serious issues in the CPA pipeline",
+      "url": "https://www.cfo.com/news/new-aicpa-data-signals-serious-issues-in-the-cpa-pipeline-150-hour-requirement-audit-big-four-pe-/804085/",
+      "published": "2025",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s26",
+      "publisher": "Goldman Sachs Asset Management (press release)",
+      "title": "Fieldguide Raises $75M Series C from Goldman Sachs to Help Audit and Advisory Firms Grow with Agentic AI",
+      "url": "https://am.gs.com/en-us/advisors/news/press-release/2026/fieldguide-growth-equity",
+      "published": "2026-02-02",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s27",
+      "publisher": "Dealroom",
+      "title": "Fieldguide raises $75M at $700M valuation to automate audit work with AI",
+      "url": "https://dealroom.co/news/125655-fieldguide-raises-75m-at-700m-valuation-to-automate-audit-work-with-ai/",
+      "published": "2026-02",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s28",
+      "publisher": "Index Ventures",
+      "title": "DataSnipper Raises $100M at $1B Valuation to Empower Auditors with AI",
+      "url": "https://www.indexventures.com/perspectives/datasnipper-raises-100m-at-1b-valuation-to-empower-auditors-with-ai/",
+      "published": "2024-02-01",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s29",
+      "publisher": "FF News",
+      "title": "DataSnipper Unveils Alwin: The AI Agent Automating End-to-End Audit Procedures",
+      "url": "https://ffnews.com/news/1bn-agentic-unicorn-datasnipper-launches-alwin-for-end-to-end-agentic-automation-4df7a046",
+      "published": "2026-09-24",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s30",
+      "publisher": "Wolters Kluwer (press release)",
+      "title": "Wolters Kluwer expands agentic tax and audit capabilities in CCH Axcess",
+      "url": "https://www.wolterskluwer.com/en/news/wolters-kluwer-expands-agentic-tax-and-audit-capabilities-in-cch-axcess",
+      "published": "2026-10-26",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s31",
+      "publisher": "CB Insights",
+      "title": "AuditMiner company profile",
+      "url": "https://www.cbinsights.com/company/auditminer",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s32",
+      "publisher": "CB Insights",
+      "title": "AuditMiner financials",
+      "url": "https://www.cbinsights.com/company/auditminer/financials",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s33",
+      "publisher": "Thomson Reuters (press release)",
+      "title": "Thomson Reuters Acquires SafeSend, Expanding Tax Automation Capabilities",
+      "url": "https://www.thomsonreuters.com/en/press-releases/2025/january/thomson-reuters-acquires-safesend-expanding-tax-automation-capabilities.html",
+      "published": "2025-01-02",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s34",
+      "publisher": "BNN Bloomberg (The Canadian Press)",
+      "title": "Thomson Reuters acquires owner of tax software firm SafeSend for $600 million",
+      "url": "https://www.bnnbloomberg.ca/business/company-news/2025/01/02/thomson-reuters-acquires-owner-of-tax-software-firm-safesend-for-600-million/",
+      "published": "2025-01-02",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s35",
+      "publisher": "Business Wire (AuditBoard release)",
+      "title": "AuditBoard Agrees to be Acquired by Hg for Over $3 Billion",
+      "url": "https://www.businesswire.com/news/home/20240523118304/en/AuditBoard-Agrees-to-be-Acquired-by-Hg-for-Over-3-Billion",
+      "published": "2024-05-23",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s36",
+      "publisher": "multiples.vc (FactSet/Morningstar data)",
+      "title": "Intapp valuation multiples",
+      "url": "https://multiples.vc/public-comps/intapp-valuation-multiples",
+      "published": "2026-12-04",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s37",
+      "publisher": "multiples.vc (FactSet/Morningstar data)",
+      "title": "BlackLine valuation multiples",
+      "url": "https://multiples.vc/public-comps/blackline-valuation-multiples",
+      "published": "2026-12-03",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s38",
+      "publisher": "multiples.vc (FactSet/Morningstar data)",
+      "title": "Workiva valuation multiples",
+      "url": "https://multiples.vc/public-comps/workiva-valuation-multiples",
+      "published": "2026-12-03",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s39",
+      "publisher": "multiples.vc (FactSet/Morningstar data)",
+      "title": "Thomson Reuters valuation multiples",
+      "url": "https://multiples.vc/public-comps/thomson-reuters-valuation-multiples",
+      "published": "2026-12-01",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s40",
+      "publisher": "multiples.vc (FactSet/Morningstar data)",
+      "title": "Wolters Kluwer valuation multiples",
+      "url": "https://multiples.vc/public-comps/wolters-kluwer-valuation-multiples",
+      "published": "2026-10-31",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s41",
+      "publisher": "multiples.vc (FactSet/Morningstar data)",
+      "title": "Intuit valuation multiples",
+      "url": "https://multiples.vc/public-comps/intuit-valuation-multiples",
+      "published": "2026-11-25",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s42",
+      "publisher": "G2",
+      "title": "DataSnipper reviews",
+      "url": "https://www.g2.com/products/datasnipper",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s43",
+      "publisher": "Capterra",
+      "title": "DataSnipper reviews",
+      "url": "https://www.capterra.com/p/10002513/DataSnipper/reviews/",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s44",
+      "publisher": "G2",
+      "title": "Fieldguide AI Platform reviews",
+      "url": "https://www.g2.com/products/fieldguide/reviews",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s45",
+      "publisher": "Capterra",
+      "title": "Fieldguide reviews and ratings",
+      "url": "https://www.capterra.com/p/215105/Fieldguide/alternatives/",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s46",
+      "publisher": "G2",
+      "title": "Caseware reviews",
+      "url": "https://www.g2.com/products/caseware",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s47",
+      "publisher": "Capterra",
+      "title": "Caseware software review 2026",
+      "url": "https://www.capterra.com/p/129838/IDEA/",
+      "published": "2026-10-21",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s48",
+      "publisher": "Software Advice",
+      "title": "Caseware user reviews",
+      "url": "https://www.softwareadvice.com/accounting/caseware-idea-profile/reviews/",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s49",
+      "publisher": "Global Market Insights",
+      "title": "Audit Software Market Size & Share 2025–2034",
+      "url": "https://www.gminsights.com/industry-analysis/audit-software-market",
+      "published": "2025-07",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s50",
+      "publisher": "Global Industry Analysts (via MarketResearch.com)",
+      "title": "Audit Software: global market to reach US$1.9 billion by 2030",
+      "url": "https://www.marketresearch.com/Global-Industry-Analysts-v1039/Audit-Software-40831665",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s51",
+      "publisher": "AccountingWEB (Caseware)",
+      "title": "Caseware Sweeps Industry Awards: Leading with Innovation, Vision and Talent",
+      "url": "https://www.accountingweb.co.uk/community/industry-insights/caseware-sweeps-industry-awards-leading-with-innovation-vision-and",
+      "published": "2025-09-19",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s52",
+      "publisher": "Thomson Reuters",
+      "title": "How Kimberlin Company accelerated 401(k) audits with CoCounsel Audit",
+      "url": "https://tax.thomsonreuters.com/en/insights/case-studies/how-kimberlin-company-accelerated-401-k-audits-with-cocounsel-audit",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s53",
+      "publisher": "DataSnipper (press release)",
+      "title": "DataSnipper and Microsoft Launch AI Agents for Audit and Finance",
+      "url": "https://datasnipper.com/resources/datasnipper-and-microsoft-launch-ai-agents-for-audit-and-finance",
+      "published": "2025-10-01",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s54",
+      "publisher": "Wolters Kluwer (press release)",
+      "title": "Wolters Kluwer launches Expert AI capabilities in CCH Axcess Audit suite",
+      "url": "https://www.wolterskluwer.com/en/news/wolters-kluwer-launches-expert-ai-capabilities-in-cch-axcess-audit-suite",
+      "published": "2025-10-22",
+      "retrieved": "2026-12-04",
+      "kind": "company"
+    },
+    {
+      "id": "s55",
+      "publisher": "Accounting Today",
+      "title": "AICPA releases audit software for employee benefit plans",
+      "url": "https://www.accountingtoday.com/news/aicpa-releases-audit-software-for-employee-benefit-plans",
+      "published": "2020-06",
+      "retrieved": "2026-12-04",
+      "kind": "press"
+    },
+    {
+      "id": "s56",
+      "publisher": "CB Insights",
+      "title": "Autire financials",
+      "url": "https://www.cbinsights.com/company/autire/financials",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s57",
+      "publisher": "CB Insights",
+      "title": "Fieldguide company profile",
+      "url": "https://www.cbinsights.com/company/fieldguide",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s58",
+      "publisher": "G2",
+      "title": "DataSnipper seller profile",
+      "url": "https://www.g2.com/sellers/datasnipper",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s59",
+      "publisher": "Capterra",
+      "title": "Fieldguide reviews",
+      "url": "https://www.capterra.com/p/215105/Fieldguide/reviews/",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    },
+    {
+      "id": "s60",
+      "publisher": "G2",
+      "title": "Caseware reviews (filtered view)",
+      "url": "https://g2.com/products/caseware/reviews_and_filters?page=2",
+      "retrieved": "2026-12-04",
+      "kind": "database"
+    }
+  ],
+  "account": {
+    "name": "Autire",
+    "slug": "autire",
+    "record_type": "Startup",
+    "description": "Cloud-based, AI-powered platform for CPA firms that audit employee benefit plans (401(k), 403(b), ESOP): planning, full-population participant testing, trust reconciliation and financial statement packages in one workflow",
+    "website": "autire.com",
+    "billing_city": "Addison",
+    "billing_country": "United States",
+    "founded_year": 2017,
+    "company_stage": "PE-backed (Serent Capital, March 2026)",
+    "sub_segment": "Employee benefit plan audit software for CPA firms · outside the six tracked AI segments",
+    "segments": []
+  },
+  "contacts": [
+    {
+      "name": "Brian Price",
+      "title": "Founder & CEO (CPA, QKA)",
+      "domain_evidence": "Founded CPA firm PriceKubecka and grew it into one of the top 1% of CPA firms for 401(k) audit volume and quality; served on the AICPA EBP Audit Quality Center Executive Committee; full-time Autire CEO since March 2025",
+      "evidence_status": "company",
+      "source": "s4"
+    },
+    {
+      "name": "Devendra Parkar",
+      "title": "Chief Technology Officer",
+      "domain_evidence": "Named as Autire's CTO in coverage of the Serent investment",
+      "evidence_status": "third",
+      "source": "s3"
+    }
+  ],
+  "funding_rounds": [
+    {
+      "id": "autire-serent-2026",
+      "stage": "Growth equity",
+      "quarter": "2026 Q1",
+      "announced": "2026-03-03",
+      "amount_local": "Undisclosed",
+      "amount_usd_m": null,
+      "investors": [
+        {
+          "name": "Serent Capital",
+          "role": "lead"
+        }
+      ],
+      "source": "s1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "autire-founded",
+      "name": "Founded",
+      "value": "2017",
+      "status": "third",
+      "source": "s11"
+    },
+    {
+      "id": "autire-hq",
+      "name": "Headquarters",
+      "value": "Addison, Texas (Autire Technologies, LLC)",
+      "status": "company",
+      "source": "s12"
+    },
+    {
+      "id": "autire-product",
+      "name": "Plans covered",
+      "value": "401(k), 403(b) and ESOP plan audits",
+      "status": "company",
+      "source": "s1"
+    },
+    {
+      "id": "autire-serent",
+      "name": "Sponsor",
+      "value": "Serent Capital (announced 3 Mar 2026; partner Stewart Lynn)",
+      "status": "company",
+      "source": "s1"
+    },
+    {
+      "id": "autire-serent-support",
+      "name": "Serent Growth Team support",
+      "value": "AI and product development, go-to-market, executive recruiting, long-term strategy",
+      "status": "company",
+      "source": "s1"
+    },
+    {
+      "id": "autire-time",
+      "name": "Time saved, first-year users",
+      "value": "40% fewer hours per 401(k) audit vs prior year; over 50 hours saved per audit on average",
+      "status": "company",
+      "source": "s6",
+      "note": "Autire's own annual benchmarking survey; number of firms and audits in the sample not disclosed."
+    },
+    {
+      "id": "autire-case",
+      "name": "Case study",
+      "value": "One first-year client: 19 audits, 976 hours saved vs prior year",
+      "status": "company",
+      "source": "s6"
+    },
+    {
+      "id": "autire-cpamerica",
+      "name": "Channel partner",
+      "value": "CPAmerica Preferred Provider (Oct 2024)",
+      "status": "third",
+      "source": "s7"
+    },
+    {
+      "id": "autire-risk",
+      "name": "Automated Risk Assessment",
+      "value": "Launched Dec 2024; risk calculated as a by-product of standards-based procedures (SAS No. 145)",
+      "status": "company",
+      "source": "s8"
+    },
+    {
+      "id": "autire-award",
+      "name": "Recognition",
+      "value": "Accounting Today Top New Product 2025; Accounting Tech of the Year, US FinTech Awards 2024; Inc. 2024 Power Partner",
+      "status": "company",
+      "source": "s9"
+    },
+    {
+      "id": "autire-security",
+      "name": "Security posture",
+      "value": "SOC 2 Type 2 controls; AES-256 at rest, TLS 1.2+ in transit; US AWS regions; 99.75% monthly availability objective",
+      "status": "company",
+      "source": "s12"
+    },
+    {
+      "id": "autire-pricing",
+      "name": "Pricing model",
+      "value": "Order Form with committed plan-audit counts and overage fees; no public price",
+      "status": "company",
+      "source": "s13"
+    },
+    {
+      "id": "autire-reviews",
+      "name": "Third-party reviews",
+      "value": "None found on G2 or Capterra; TechYorker shows no user reviews",
+      "status": "third",
+      "source": "s13"
+    },
+    {
+      "id": "autire-pk-founded-1",
+      "name": "PriceKubecka start (founder's prior firm)",
+      "value": "Co-founded 1995",
+      "status": "disputed",
+      "source": "s3",
+      "note": "Dallas Innovates says Price co-founded PriceKubecka in 1995."
+    },
+    {
+      "id": "autire-pk-founded-2",
+      "name": "PriceKubecka start (founder's prior firm)",
+      "value": "37 years of leadership (implies c. 1988)",
+      "status": "disputed",
+      "source": "s4",
+      "note": "The March 2025 release says Price retired 'after 37 years of leadership'. Ask which date is right and whether the earlier years were a predecessor firm."
+    },
+    {
+      "id": "autire-employees",
+      "name": "Employees",
+      "value": null,
+      "status": "missing",
+      "note": "Not disclosed in any source found."
+    },
+    {
+      "id": "autire-customers",
+      "name": "Named customers / firm count",
+      "value": null,
+      "status": "missing",
+      "critical": true,
+      "note": "No customer list or count published. Request firm list and audits on platform."
+    },
+    {
+      "id": "autire-impact",
+      "name": "Customer outcomes (independent)",
+      "value": null,
+      "status": "missing",
+      "critical": true,
+      "note": "Only company-reported savings exist. Request the benchmarking survey method and raw data."
+    },
+    {
+      "id": "autire-arr",
+      "name": "ARR",
+      "value": null,
+      "status": "missing",
+      "critical": true,
+      "note": "Not public."
+    },
+    {
+      "id": "autire-nrr",
+      "name": "NRR",
+      "value": null,
+      "status": "missing",
+      "critical": true,
+      "note": "Not public. Request firm-level cohort file."
+    },
+    {
+      "id": "autire-grr",
+      "name": "GRR",
+      "value": null,
+      "status": "missing",
+      "critical": true,
+      "note": "Not public."
+    },
+    {
+      "id": "autire-gm",
+      "name": "Gross margin",
+      "value": null,
+      "status": "missing",
+      "critical": true,
+      "note": "Not public."
+    },
+    {
+      "id": "autire-burn",
+      "name": "Net burn",
+      "value": null,
+      "status": "missing",
+      "critical": true,
+      "note": "Not public."
+    },
+    {
+      "id": "autire-conc",
+      "name": "Customer concentration",
+      "value": null,
+      "status": "missing",
+      "critical": true,
+      "note": "Not public. Check whether PriceKubecka (the founder's former firm) is a customer and on what terms."
+    },
+    {
+      "id": "autire-raise",
+      "name": "Serent investment amount",
+      "value": "Undisclosed",
+      "status": "third",
+      "critical": true,
+      "source": "s3"
+    },
+    {
+      "id": "autire-raise-usd",
+      "name": "Serent investment amount (USD)",
+      "value": null,
+      "status": "missing",
+      "critical": true,
+      "note": "Terms not disclosed."
+    }
+  ],
+  "customer_arr": [],
+  "opportunity": {
+    "id": "autire",
+    "fund_id": "f4",
+    "stage_name": "Diligence",
+    "round_label": "Serent-backed · primer v1",
+    "owner_name": "H. Kishore",
+    "flag": "CEO call · primer ready"
+  },
+  "ai_landscape": {
+    "in_use": [
+      {
+        "id": "au-ai-exceptions",
+        "name": "AI exception analysis",
+        "detail": "Groups audit exceptions by root cause and gives context for auditor review",
+        "stage": "live",
+        "status": "company",
+        "source": "s12"
+      },
+      {
+        "id": "au-ai-risk",
+        "name": "Automated Risk Assessment",
+        "detail": "Risk calculated automatically from standards-based procedures; SOC report assessment feeds the risk model (SAS No. 145)",
+        "stage": "live",
+        "status": "company",
+        "source": "s8"
+      },
+      {
+        "id": "au-ai-trust",
+        "name": "Trust report extraction",
+        "detail": "Auditor uploads the trust report PDF; Autire extracts plan activity and builds the trial balance",
+        "stage": "live",
+        "status": "company",
+        "source": "s12"
+      },
+      {
+        "id": "au-ai-fullpop",
+        "name": "Full-population participant testing",
+        "detail": "Testing rules run on 100% of available participant records (contributions, distributions) instead of samples",
+        "stage": "live",
+        "status": "company",
+        "source": "s12"
+      }
+    ],
+    "competitors": [
+      {
+        "id": "au-comp-ds",
+        "company": "DataSnipper",
+        "name": "Alwin agentic platform",
+        "detail": "Cloud agents run end-to-end audit procedures across hundreds of files; every output linked to source evidence",
+        "stage": "live",
+        "status": "third",
+        "source": "s29"
+      },
+      {
+        "id": "au-comp-fg",
+        "company": "Fieldguide",
+        "name": "AI agents in engagement execution",
+        "detail": "Agents review evidence, flag exceptions and check consistency inside audit engagements",
+        "stage": "live",
+        "status": "company",
+        "source": "s26"
+      },
+      {
+        "id": "au-comp-wk",
+        "company": "Wolters Kluwer",
+        "name": "CCH Axcess agentic audit",
+        "detail": "Analyzes engagement documents, surfaces potential risks and drafts planning and risk-assessment outputs",
+        "stage": "live",
+        "status": "company",
+        "source": "s30"
+      },
+      {
+        "id": "au-comp-tr",
+        "company": "Thomson Reuters",
+        "name": "CoCounsel Audit on 401(k) plan documents",
+        "detail": "Case study: a CPA firm used it to review 150+ page 401(k) plan documents and amendments",
+        "stage": "live",
+        "status": "company",
+        "source": "s52"
+      },
+      {
+        "id": "au-comp-bdo",
+        "company": "BDO",
+        "name": "EBP Bot",
+        "detail": "BDO's own EBP audit tool, sold to other firms at $15,000 for up to 20 plans and $750 per plan after that",
+        "stage": "live",
+        "status": "company",
+        "source": "s22"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "au-opp-planreader",
+        "title": "Plan-document agent: read the plan and amendments, then set up the test plan",
+        "users": "EBP audit seniors and managers",
+        "what": "Extract eligibility, compensation definitions, match and vesting rules from the plan document and amendments, then pre-configure Autire's participant tests",
+        "why": "Thomson Reuters already markets this on 401(k) plan documents, and Autire already runs rules-based full-population tests that need these plan terms as inputs.",
+        "impact": 5,
+        "effort": 3,
+        "sources": [
+          "s52",
+          "s12"
+        ]
+      },
+      {
+        "id": "au-opp-exceptions",
+        "title": "Exception-resolution copilot that drafts the client follow-up",
+        "users": "Audit staff and plan sponsors",
+        "what": "Turn grouped exceptions into a drafted client request in the existing portal, then match the client's answer back to the exception",
+        "why": "Autire already groups exceptions by root cause and runs a client portal with AICPA/DOL request lists, so this closes the loop with data it already holds.",
+        "impact": 4,
+        "effort": 2,
+        "sources": [
+          "s12"
+        ]
+      },
+      {
+        "id": "au-opp-fsreview",
+        "title": "Financial statement and disclosure consistency checker",
+        "users": "Engagement partners and reviewers",
+        "what": "Cross-check the generated statement package against tested data and prior year before partner review",
+        "why": "Autire already generates the statement package from tested data; Wolters Kluwer now markets agentic financial statement checks, so this is becoming table stakes.",
+        "impact": 4,
+        "effort": 2,
+        "sources": [
+          "s12",
+          "s30"
+        ]
+      },
+      {
+        "id": "au-opp-quality",
+        "title": "DOL inspection readiness score per engagement",
+        "users": "Firm quality leaders",
+        "what": "Score each engagement's documentation against the deficiency types DOL found, before sign-off",
+        "why": "DOL found major deficiencies in 30% of sampled audits; a readiness score speaks directly to the firm's licensure risk.",
+        "impact": 4,
+        "effort": 3,
+        "sources": [
+          "s16",
+          "s17"
+        ]
+      },
+      {
+        "id": "au-opp-benchmark",
+        "title": "Opt-in benchmarking from de-identified engagement data",
+        "users": "Firm leadership",
+        "what": "Hours, exception rates and turnaround versus peer firms",
+        "why": "Autire runs an annual benchmarking survey today; its policy that client data never trains models means this must be opt-in and de-identified.",
+        "impact": 3,
+        "effort": 3,
+        "sources": [
+          "s6",
+          "s12"
+        ]
+      }
+    ],
+    "guardrails": "Keep the auditor in control: every AI output stays reviewable and linked to source evidence, and client audit data is not used for training unless the contract allows it."
+  },
+  "primer": {
+    "as_of": "2026-12-04",
+    "title": "Autire: private company primer",
+    "reader": "VP preparing for the CEO call; later the investment committee",
+    "verdict": "A founder-built, audit-specific workflow product in a small, regulated, consolidating market. The upside is depth: the AI is wired into how a 401(k) audit actually runs. The risk is size, plus well-funded horizontal AI audit platforms. No revenue, customer or retention data is public, so every financial question is for the CEO call.",
+    "overview": [
+      {
+        "label": "What it does",
+        "value": "One cloud workflow for employee benefit plan audits: planning, client requests, full-population participant testing, trust reconciliation and the financial statement package",
+        "status": "company",
+        "source": "s12"
+      },
+      {
+        "label": "Plans covered",
+        "value": "401(k), 403(b), ESOP",
+        "status": "company",
+        "source": "s1"
+      },
+      {
+        "label": "Customers",
+        "value": "CPA firms that perform EBP audits",
+        "status": "company",
+        "source": "s1"
+      },
+      {
+        "label": "Founded / HQ",
+        "value": "2017 · Addison, Texas",
+        "status": "third",
+        "source": "s11"
+      },
+      {
+        "label": "Founder & CEO",
+        "value": "Brian Price, CPA, QKA; ex-AICPA EBP Audit Quality Center Executive Committee",
+        "status": "company",
+        "source": "s4"
+      },
+      {
+        "label": "CTO",
+        "value": "Devendra Parkar",
+        "status": "third",
+        "source": "s3"
+      },
+      {
+        "label": "Ownership",
+        "value": "Serent Capital investment announced 3 Mar 2026; terms undisclosed",
+        "status": "company",
+        "source": "s1"
+      },
+      {
+        "label": "Sponsor support",
+        "value": "Serent Growth Team for AI and product development, go-to-market, executive recruiting and strategy",
+        "status": "company",
+        "source": "s1"
+      },
+      {
+        "label": "Business model",
+        "value": "Subscription by Order Form: committed plan-audit counts plus overage fees",
+        "status": "company",
+        "source": "s13"
+      },
+      {
+        "label": "Channel",
+        "value": "CPAmerica Preferred Provider since Oct 2024",
+        "status": "third",
+        "source": "s7"
+      },
+      {
+        "label": "Revenue, customers, employees",
+        "value": null,
+        "status": "missing",
+        "note": "None disclosed"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2017",
+        "event": "Autire founded by Brian Price",
+        "source": "s3"
+      },
+      {
+        "date": "May 2024",
+        "event": "Benchmark: first-year users report 40% fewer hours per 401(k) audit",
+        "source": "s6"
+      },
+      {
+        "date": "Oct 2024",
+        "event": "CPAmerica Preferred Provider",
+        "source": "s7"
+      },
+      {
+        "date": "Dec 2024",
+        "event": "Automated Risk Assessment launched",
+        "source": "s8"
+      },
+      {
+        "date": "Mar 2025",
+        "event": "Price retires from PriceKubecka to run Autire full-time",
+        "source": "s4"
+      },
+      {
+        "date": "May 2025",
+        "event": "Accounting Today Top New Product 2025",
+        "source": "s9"
+      },
+      {
+        "date": "Mar 2026",
+        "event": "Serent Capital investment",
+        "source": "s1"
+      }
+    ],
+    "market": {
+      "inputs": {
+        "audits_per_year": {
+          "value": 86863,
+          "label": "EBP plans subject to audit each year",
+          "source": "s15",
+          "status": "company",
+          "note": "Caseware's figure; it does not say which year it measures."
+        },
+        "fee_low": {
+          "value": 8000,
+          "label": "Typical 401(k) audit fee, low",
+          "source": "s20",
+          "status": "company",
+          "note": "Vendor blog range for a straightforward plan."
+        },
+        "fee_high": {
+          "value": 20000,
+          "label": "Typical 401(k) audit fee, high",
+          "source": "s20",
+          "status": "company"
+        },
+        "software_price_per_plan": {
+          "value": 750,
+          "label": "Published EBP audit software price per plan (BDO EBP Bot, beyond 20 plans)",
+          "source": "s22",
+          "status": "company",
+          "note": "The only public per-plan price found. Autire's pricing is not public."
+        },
+        "plans_removed_by_rule": {
+          "value": 19500,
+          "label": "Large plans DOL estimates no longer need an audit (participant-count change, plan years from 2023)",
+          "source": "s19",
+          "status": "third"
+        },
+        "hours_low": {
+          "value": 40,
+          "label": "Auditor hours per 401(k) audit, low",
+          "source": "s21",
+          "status": "company"
+        },
+        "hours_high": {
+          "value": 80,
+          "label": "Auditor hours per 401(k) audit, high",
+          "source": "s21",
+          "status": "company"
+        }
+      },
+      "sam_note": "Not computable from public data: the split of audited plans by type (401(k), 403(b), ESOP vs defined benefit and health and welfare) is in the DOL Form 5500 dataset, which is the first pull for v2.",
+      "growth": [
+        {
+          "label": "Audit software, global (broad category)",
+          "value": "12.4% CAGR 2025–2034 (from $3.1B in 2024)",
+          "source": "s49",
+          "status": "third"
+        },
+        {
+          "label": "Audit software, global (broad category)",
+          "value": "12.3% CAGR 2024–2030 (from $940.1M in 2024)",
+          "source": "s50",
+          "status": "third"
+        }
+      ],
+      "growth_note": "No EBP-audit-specific growth rate was found. The two broad audit-software reports agree on growth of about 12% a year but disagree on size by more than 3x, so their sizes are not used here. Audit volume itself has been roughly flat; the change is fewer, larger firms doing the work.",
+      "structure": [
+        {
+          "year": "2011",
+          "audits": 81162,
+          "firms": 7330,
+          "source": "s18",
+          "status": "third"
+        },
+        {
+          "year": "c. 2023",
+          "audits": 87000,
+          "firms": 4300,
+          "source": "s14",
+          "status": "company",
+          "note": "'Close to 87,000' audits by 'more than 4,300' CPA firms"
+        }
+      ],
+      "tailwinds": [
+        {
+          "title": "Audit-talent shortage",
+          "detail": "New CPA exam candidates fell from 48,004 in 2016 to 28,082 in 2024 (2023 was a one-off surge of 42,626 ahead of the exam change).",
+          "status": "third",
+          "sources": [
+            "s25",
+            "s24"
+          ]
+        },
+        {
+          "title": "Quality pressure from DOL",
+          "detail": "DOL found one or more major deficiencies in 30% of the 307 audits it reviewed (39% in its prior study). Firms doing one to five EBP audits showed higher deficiency rates.",
+          "status": "third",
+          "sources": [
+            "s17",
+            "s18"
+          ]
+        },
+        {
+          "title": "Work is consolidating into specialist firms",
+          "detail": "Firms doing a low volume of EBP audits fell from 5,203 to 2,589 between 2015 and 2020. Specialist firms with more audits each are the natural buyers of a dedicated platform.",
+          "status": "third",
+          "sources": [
+            "s17"
+          ]
+        },
+        {
+          "title": "SECURE 2.0 auto-enrollment",
+          "detail": "New 401(k) and 403(b) plans set up after 29 Dec 2022 must auto-enroll employees, with exceptions for new and small businesses, church and governmental plans. More enrolled participants means more plans with account balances near the 100-participant audit line (an inference, not a forecast).",
+          "status": "verified",
+          "sources": [
+            "s23"
+          ]
+        },
+        {
+          "title": "Proven willingness to pay for AI in audit",
+          "detail": "Fieldguide raised $75M at a $700M valuation; its lead investor cited customer efficiency gains of 30–40%.",
+          "status": "company",
+          "sources": [
+            "s26",
+            "s27"
+          ]
+        }
+      ],
+      "headwinds": [
+        {
+          "title": "Fewer plans need an audit",
+          "detail": "Counting only participants with balances (plan years from 2023): DOL estimates 19,500 large plans no longer need an annual audit.",
+          "status": "third",
+          "sources": [
+            "s19"
+          ]
+        },
+        {
+          "title": "Horizontal AI platforms moving in",
+          "detail": "DataSnipper (Alwin agents), Fieldguide (AI agents) and Wolters Kluwer (agentic audit in CCH Axcess) all shipped agentic audit features in 2025–2026.",
+          "status": "company",
+          "sources": [
+            "s29",
+            "s26",
+            "s30"
+          ]
+        },
+        {
+          "title": "Recordkeepers going upstream",
+          "detail": "Human Interest's Audit Relief (from plan year 2026) produces audit-ready data and credits customers up to the cost of a standard audit, which could shift who controls audit data.",
+          "status": "company",
+          "sources": [
+            "s21"
+          ]
+        },
+        {
+          "title": "Big firms build their own",
+          "detail": "BDO built EBP Bot and sells it to other firms at $750 per plan beyond 20 plans, setting a visible price anchor.",
+          "status": "company",
+          "sources": [
+            "s22"
+          ]
+        }
+      ]
+    },
+    "competitors": [
+      {
+        "id": "c-onpoint",
+        "name": "Caseware OnPoint EBP (with AICPA and CPA.com)",
+        "type": "EBP-specific, incumbent",
+        "founded": null,
+        "hq": null,
+        "funding_usd_m": null,
+        "funding_date": null,
+        "funding_note": "Corporate product; no venture round",
+        "ai": "Automated risk assessment guidance; AICPA guidance built in. No generative or agentic AI found in its EBP releases.",
+        "ai_date": "2023-05",
+        "status": "company",
+        "sources": [
+          "s14",
+          "s15"
+        ],
+        "note": "Launched in 2020 for limited-scope 401(k) audits; expanded in 2023 to 403(b), defined benefit and health and welfare plans."
+      },
+      {
+        "id": "c-auditminer",
+        "name": "AuditMiner",
+        "type": "EBP-specific, venture-backed",
+        "founded": 2019,
+        "hq": "Omaha, Nebraska",
+        "funding_usd_m": null,
+        "funding_date": "2024-08-14",
+        "funding_note": "Proven Ventures; AICPA and CPA.com Startup Accelerator; amount not disclosed",
+        "ai": "Extracts recordkeeper 401(k) data into standardized workpapers. No AI release found.",
+        "ai_date": null,
+        "status": "third",
+        "sources": [
+          "s31",
+          "s32"
+        ]
+      },
+      {
+        "id": "c-fieldguide",
+        "name": "Fieldguide",
+        "type": "Horizontal AI audit platform",
+        "founded": 2020,
+        "hq": "San Francisco",
+        "funding_usd_m": 75,
+        "funding_date": "2026-02-02",
+        "funding_note": "Series C led by Goldman Sachs Alternatives at $700M valuation; $125M raised in total",
+        "ai": "Agentic AI embedded in engagement execution",
+        "ai_date": "2026-02",
+        "status": "company",
+        "sources": [
+          "s26",
+          "s57"
+        ]
+      },
+      {
+        "id": "c-datasnipper",
+        "name": "DataSnipper",
+        "type": "Horizontal AI audit platform",
+        "founded": 2017,
+        "hq": "Amsterdam",
+        "funding_usd_m": 100,
+        "funding_date": "2024-02-01",
+        "funding_note": "Series B led by Index Ventures at $1B valuation",
+        "ai": "AI Agents with Microsoft (Oct 2025); Alwin agentic platform (Sep 2026)",
+        "ai_date": null,
+        "status": "company",
+        "sources": [
+          "s28",
+          "s58",
+          "s53",
+          "s29"
+        ]
+      },
+      {
+        "id": "c-wk",
+        "name": "Wolters Kluwer CCH Axcess Audit",
+        "type": "Incumbent suite (public)",
+        "founded": null,
+        "hq": "Netherlands",
+        "funding_usd_m": null,
+        "funding_date": null,
+        "funding_note": "Public company",
+        "ai": "Document Analysis Agents (Oct 2025); agentic audit risk suggestions (Oct 2026)",
+        "ai_date": null,
+        "status": "company",
+        "sources": [
+          "s54",
+          "s30",
+          "s40"
+        ]
+      },
+      {
+        "id": "c-tr",
+        "name": "Thomson Reuters CoCounsel Audit",
+        "type": "Incumbent suite (public)",
+        "founded": null,
+        "hq": "Toronto",
+        "funding_usd_m": null,
+        "funding_date": null,
+        "funding_note": "Public company; existing investor in Fieldguide",
+        "ai": "CoCounsel Audit used on 401(k) plan document review",
+        "ai_date": null,
+        "status": "company",
+        "sources": [
+          "s52",
+          "s26",
+          "s33"
+        ]
+      },
+      {
+        "id": "c-bdo",
+        "name": "BDO EBP Bot",
+        "type": "Firm-built tool",
+        "founded": null,
+        "hq": null,
+        "funding_usd_m": null,
+        "funding_date": null,
+        "funding_note": "Built by BDO Digital Labs",
+        "ai": "EBP audit automation sold to other firms",
+        "ai_date": null,
+        "status": "company",
+        "sources": [
+          "s22"
+        ]
+      }
+    ],
+    "funding_window_start": "2023-12-04",
+    "comps": [
+      {
+        "name": "Intapp",
+        "ticker": "INTA",
+        "why": "Vertical software for professional-services firms",
+        "ev_b": 3.4,
+        "revenue_b": 0.613,
+        "ev_rev": 5.5,
+        "as_of": "2026-12-04",
+        "source": "s36"
+      },
+      {
+        "name": "Thomson Reuters",
+        "ticker": "TRI",
+        "why": "Tax, audit and accounting software owner (SafeSend, CoCounsel)",
+        "ev_b": 49,
+        "revenue_b": 7.6,
+        "ev_rev": 6.5,
+        "as_of": "2026-12-01",
+        "source": "s39"
+      },
+      {
+        "name": "Wolters Kluwer",
+        "ticker": "WKL",
+        "why": "CCH Axcess audit and tax suite",
+        "ev_b": 25,
+        "revenue_b": 7.0,
+        "ev_rev": 3.6,
+        "as_of": "2026-10-31",
+        "source": "s40"
+      },
+      {
+        "name": "Workiva",
+        "ticker": "WK",
+        "why": "Compliance and reporting workflow",
+        "ev_b": 3.7,
+        "revenue_b": 1.0,
+        "ev_rev": 3.6,
+        "as_of": "2026-12-03",
+        "source": "s38"
+      },
+      {
+        "name": "Intuit",
+        "ticker": "INTU",
+        "why": "Accounting software sold through accountants",
+        "ev_b": 75,
+        "revenue_b": 22,
+        "ev_rev": 3.4,
+        "as_of": "2026-11-25",
+        "source": "s41"
+      },
+      {
+        "name": "BlackLine",
+        "ticker": "BL",
+        "why": "Accounting automation (close, reconciliation)",
+        "ev_b": 1.7,
+        "revenue_b": 0.756,
+        "ev_rev": 2.3,
+        "as_of": "2026-12-03",
+        "source": "s37"
+      }
+    ],
+    "transactions": [
+      {
+        "id": "t-safesend",
+        "date": "2025-01-02",
+        "acquirer": "Thomson Reuters",
+        "target": "SafeSend",
+        "what": "Tax-return delivery and e-signature software for CPA firms",
+        "ev_m": 600,
+        "revenue_m": 60,
+        "revenue_basis": "Expected 2025 revenue (forward)",
+        "precision": "exact",
+        "sources": [
+          "s33",
+          "s34"
+        ]
+      },
+      {
+        "id": "t-auditboard",
+        "date": "2024-05-23",
+        "acquirer": "Hg",
+        "target": "AuditBoard",
+        "what": "Audit, risk and compliance platform",
+        "ev_m": 3000,
+        "revenue_m": 200,
+        "revenue_basis": "ARR crossed in late 2023",
+        "precision": "floor",
+        "note": "Both figures are stated as 'over', so the multiple is approximate.",
+        "sources": [
+          "s35"
+        ]
+      },
+      {
+        "id": "t-autire",
+        "date": "2026-03-03",
+        "acquirer": "Serent Capital",
+        "target": "Autire",
+        "what": "This company",
+        "ev_m": null,
+        "revenue_m": null,
+        "revenue_basis": null,
+        "precision": "undisclosed",
+        "note": "Terms not disclosed.",
+        "sources": [
+          "s1"
+        ]
+      }
+    ],
+    "reviews": {
+      "target": {
+        "name": "Autire",
+        "g2": null,
+        "capterra": null,
+        "finding": "No G2 or Capterra profile found, and TechYorker's listing shows no user reviews. There is no independent user sentiment to read; reference calls with customer firms are the substitute.",
+        "source": "s13"
+      },
+      "competitors": [
+        {
+          "name": "DataSnipper",
+          "g2": {
+            "rating": 4.8,
+            "count": 219,
+            "source": "s42"
+          },
+          "capterra": {
+            "rating": 4.7,
+            "count": 131,
+            "source": "s43"
+          },
+          "pros": [
+            {
+              "text": "Time savings in audit documentation",
+              "source": "s42"
+            },
+            {
+              "text": "Automation and evidence management",
+              "source": "s42"
+            },
+            {
+              "text": "Easy implementation",
+              "source": "s42"
+            }
+          ],
+          "cons": [
+            {
+              "text": "Excel slowdowns and limitations",
+              "source": "s42"
+            },
+            {
+              "text": "Slow performance and technical issues",
+              "source": "s42"
+            }
+          ]
+        },
+        {
+          "name": "Fieldguide",
+          "g2": {
+            "rating": 4.4,
+            "count": 10,
+            "source": "s44"
+          },
+          "capterra": {
+            "rating": 4.7,
+            "count": 42,
+            "source": "s45"
+          },
+          "pros": [
+            {
+              "text": "Customer service rated 5.0 on Capterra",
+              "source": "s45"
+            },
+            {
+              "text": "\"A nice interface to exchange documents and notes with auditees/auditors\"",
+              "source": "s59"
+            }
+          ],
+          "cons": [
+            {
+              "text": "Thin review base on G2 (10 reviews), so the G2 score moves easily",
+              "source": "s44"
+            }
+          ]
+        },
+        {
+          "name": "Caseware",
+          "g2": {
+            "rating": 4.0,
+            "count": 70,
+            "source": "s46"
+          },
+          "capterra": {
+            "rating": 4.5,
+            "count": 36,
+            "source": "s47"
+          },
+          "pros": [
+            {
+              "text": "Ease of use and smart templates",
+              "source": "s46"
+            },
+            {
+              "text": "Automation that improves audit efficiency",
+              "source": "s46"
+            }
+          ],
+          "cons": [
+            {
+              "text": "\"Does not feel very intuitive\"",
+              "source": "s48"
+            },
+            {
+              "text": "Phone support eliminated",
+              "source": "s48"
+            },
+            {
+              "text": "Steep learning curve for new users",
+              "source": "s60"
+            }
+          ]
+        }
+      ]
+    },
+    "ai_readiness": {
+      "rubric": "Each signal scores 0 (absent or unknown), 1 (partial) or 2 (strong). Leading at 75% of the maximum or more, Developing from 40%, otherwise Lagging. Unknowns score 0 and lower the coverage figure.",
+      "signals": [
+        {
+          "id": "r-p1",
+          "pillar": "product",
+          "title": "AI in the core workflow",
+          "evidence": "AI groups exceptions by root cause inside the testing workflow",
+          "score": 2,
+          "status": "company",
+          "source": "s12"
+        },
+        {
+          "id": "r-p2",
+          "pillar": "product",
+          "title": "Automation depth",
+          "evidence": "Full-population testing, automated risk assessment, trust-report extraction to trial balance",
+          "score": 2,
+          "status": "company",
+          "source": "s8"
+        },
+        {
+          "id": "r-p3",
+          "pillar": "product",
+          "title": "Generative or agentic features",
+          "evidence": "None announced, while DataSnipper, Fieldguide and Wolters Kluwer ship audit agents",
+          "score": 0,
+          "status": "inferred",
+          "source": "s29"
+        },
+        {
+          "id": "r-t1",
+          "pillar": "tech",
+          "title": "Cloud data foundation",
+          "evidence": "Browser-based, US AWS regions, SOC 2 Type 2 controls",
+          "score": 2,
+          "status": "company",
+          "source": "s12"
+        },
+        {
+          "id": "r-t2",
+          "pillar": "tech",
+          "title": "Data pipelines in",
+          "evidence": "Named integrations with ASH and Finch for recordkeeper and payroll data",
+          "score": 1,
+          "status": "company",
+          "source": "s12"
+        },
+        {
+          "id": "r-t3",
+          "pillar": "tech",
+          "title": "AI data governance",
+          "evidence": "States client audit data is never used to train or tune AI models: strong trust, but limits learning from usage",
+          "score": 1,
+          "status": "company",
+          "source": "s12"
+        },
+        {
+          "id": "r-o1",
+          "pillar": "org",
+          "title": "Technical leadership",
+          "evidence": "Named CTO (Devendra Parkar)",
+          "score": 1,
+          "status": "third",
+          "source": "s3"
+        },
+        {
+          "id": "r-o2",
+          "pillar": "org",
+          "title": "AI or ML hiring",
+          "evidence": "No public AI or ML job postings or team found",
+          "score": 0,
+          "status": "missing",
+          "source": null
+        },
+        {
+          "id": "r-o3",
+          "pillar": "org",
+          "title": "Sponsor AI plan",
+          "evidence": "Serent's Growth Team will support AI and product development",
+          "score": 1,
+          "status": "company",
+          "source": "s1"
+        },
+        {
+          "id": "r-o4",
+          "pillar": "org",
+          "title": "Domain experts to label and evaluate",
+          "evidence": "100% of the support team are former EBP auditors",
+          "score": 2,
+          "status": "company",
+          "source": "s12"
+        }
+      ]
+    },
+    "bull": [
+      {
+        "text": "Built by a practitioner: the founder ran a top-1% 401(k) audit practice and sat on the AICPA EBP Audit Quality Center Executive Committee.",
+        "sources": [
+          "s4",
+          "s5"
+        ]
+      },
+      {
+        "text": "Clear ROI story, if it holds: first-year users report 40% fewer hours and more than 50 hours saved per audit, against 40–80 hours per audit across the industry.",
+        "sources": [
+          "s6",
+          "s21"
+        ]
+      },
+      {
+        "text": "Structural demand: fewer new CPAs, DOL quality pressure, and work consolidating into specialist firms that do enough audits to justify a platform.",
+        "sources": [
+          "s24",
+          "s16",
+          "s17"
+        ]
+      },
+      {
+        "text": "Strategic buyers pay for CPA-firm workflow software: Thomson Reuters paid $600M for SafeSend, about 10x its expected 2025 revenue.",
+        "sources": [
+          "s33",
+          "s34"
+        ]
+      },
+      {
+        "text": "Serent playbook fit: founder-led vertical SaaS, with Serent naming AI and product development as a support area.",
+        "sources": [
+          "s1"
+        ]
+      }
+    ],
+    "bear": [
+      {
+        "text": "Small software pool: at the only public per-plan price ($750), all 86,863 audited plans add up to about $65M a year (estimate in section 2).",
+        "sources": [
+          "s15",
+          "s22"
+        ]
+      },
+      {
+        "text": "Volume headwind: DOL expects 19,500 large plans to drop out of the audit requirement.",
+        "sources": [
+          "s19"
+        ]
+      },
+      {
+        "text": "Well-funded horizontal AI platforms are moving in: Fieldguide ($125M raised) and DataSnipper ($100M Series B) ship audit agents; Autire has announced none.",
+        "sources": [
+          "s26",
+          "s28",
+          "s29"
+        ]
+      },
+      {
+        "text": "No independent validation: no G2 or Capterra reviews, no customer count, and the savings figures come from Autire's own survey.",
+        "sources": [
+          "s13",
+          "s6"
+        ]
+      },
+      {
+        "text": "Key-person and related-party exposure: the company is closely tied to its founder and his former CPA firm.",
+        "sources": [
+          "s4"
+        ]
+      }
+    ],
+    "diligence": [
+      {
+        "area": "Revenue quality",
+        "ask": "ARR, audits on platform and ARR per audit by firm; top-10 firm concentration; committed vs overage revenue",
+        "why": "None of this is public; the Order Form model makes committed counts the key metric."
+      },
+      {
+        "area": "Retention",
+        "ask": "Firm-level gross and net retention by cohort; churn reasons",
+        "why": "Low-volume firms are exiting EBP audit, which can look like churn."
+      },
+      {
+        "area": "ROI proof",
+        "ask": "Benchmark survey method: number of firms, audits, matched prior-year comparison",
+        "why": "The 40% / 50-hour claim is the core of the sales pitch and is self-reported."
+      },
+      {
+        "area": "Related parties",
+        "ask": "Is PriceKubecka a customer, shareholder or design partner, and on what terms?",
+        "why": "Founder came from the firm; check pricing and concentration."
+      },
+      {
+        "area": "AI roadmap and data rights",
+        "ask": "Agentic roadmap, team, budget; contract terms on de-identified data use",
+        "why": "Competitors ship agents now; the no-training policy shapes what can be built."
+      },
+      {
+        "area": "Competitive win/loss",
+        "ask": "Win/loss vs Caseware OnPoint EBP, BDO EBP Bot and in-house tools; pricing vs the $750 per-plan anchor",
+        "why": "OnPoint has AICPA distribution; BDO set a public price."
+      }
+    ],
+    "questions": [
+      "Can we get audits on platform and ARR by firm (top 10), and is PriceKubecka a customer or shareholder?",
+      "What sample sits behind the 40% fewer-hours claim, and can we see the raw benchmark data?",
+      "What is Serent's AI plan for Autire: build agents in-house or partner, with what team and budget?",
+      "Do customer contracts allow de-identified data to be used to improve models?",
+      "Is a buy-and-build thesis in scope (data extraction, Form 5500 prep, adjacent plan types), so v2 can screen add-ons?"
+    ]
+  }
+}

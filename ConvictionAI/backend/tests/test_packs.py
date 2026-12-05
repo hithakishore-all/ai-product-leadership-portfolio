@@ -60,7 +60,7 @@ def test_upload_pack_replaces_and_rejects_bad_files():
 
 def test_listing_for_company_360():
     slugs = [a["slug"] for a in client.get("/api/accounts", params={"with_evidence": "true"}).json()]
-    assert slugs[:2] == ["helioops", "clearops"] and "parentsquare" in slugs  # synthetic first, then researched packs
+    assert slugs[0] == "helioops" and {"autire", "clearops", "parentsquare"} <= set(slugs[1:])  # synthetic first, then researched packs
 
 
 def test_company_outside_tracked_segments_with_undisclosed_round():

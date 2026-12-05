@@ -30,6 +30,8 @@ export const api = {
   companies: () => call("/api/accounts?with_evidence=true"),
   profile: (slug) => call(`/api/accounts/${slug}/profile`),
   addons: (slug, weights) => call(`/api/accounts/${slug}/addons`, { method: "POST", body: JSON.stringify(weights || {}) }),
+  aiLandscape: (slug) => call(`/api/accounts/${slug}/ai-landscape`),
+  primer: (slug) => call(`/api/accounts/${slug}/primer`),
   exitReadiness: (slug) => call(`/api/accounts/${slug}/exit-readiness`),
   researchStatus: () => call("/api/research/status"),
   startResearch: (company, hint) => call("/api/research", { method: "POST", body: JSON.stringify({ company, hint }) }),
