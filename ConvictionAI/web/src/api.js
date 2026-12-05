@@ -4,7 +4,8 @@
 //
 // Served by the API (http://localhost:8000) → every call goes to Postgres.
 // Opened as a file (offline demo) → BASE is null and the screens use bundled fixtures.
-const BASE = typeof location !== "undefined" && location.protocol.startsWith("http") ? "" : null;
+// A hosted static copy (no API behind it) sets window.__CONVICTION_OFFLINE__ before the app loads.
+const BASE = typeof location !== "undefined" && location.protocol.startsWith("http") && !(typeof window !== "undefined" && window.__CONVICTION_OFFLINE__) ? "" : null;
 
 async function call(path, opts = {}) {
   if (BASE === null) throw new Error("offline");

@@ -8,7 +8,7 @@ Conviction AI is an investment-intelligence workspace for venture capital and pr
 
 > **Demo data.** HelioOps, Crestline and every other demo company, fund, round and metric are **fictional**. The exceptions are **ClearOps**, **ParentSquare** and **Autire**, real companies researched from public sources: every fact links to the page it came from, and anything not public is shown as *Missing*. Nothing here is investment advice, and no paid data provider is connected.
 
-> **New in 2.0: Private Company Primer.** A seven-section primer on **Autire** (Serent Capital, March 2026) for a VP the night before a CEO call: overview, market sizing with formulas, competitors and funding, public comps and M&A multiples, review sentiment, AI readiness, bull/bear and diligence. 60 public sources, every number linked, one printable page per section. [Jump to it](#private-company-primer-v20).
+> **New in 2.0: Private Company Primer.** A seven-section primer on **Autire** (Serent Capital, March 2026) for a VP the night before a CEO call: overview, market sizing with formulas, competitors and funding, public comps and M&A multiples, review sentiment, AI readiness, bull/bear and diligence. 60 public sources, every number linked, one printable page per section. [Jump to it](#private-company-primer-v20) · **[Live demo](https://claude.ai/artifact/1szn86rHK3UUQPL5r8kSvk)** (bundled data, opens on the primer).
 
 ## Contents
 
